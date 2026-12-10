@@ -39,10 +39,8 @@ export type JourneyMilestone = {
 	period: string;
 	title: string;
 	institution: string;
-	description: string;
-	achievements: string[];
+	grade: string;
 	status: "completed" | "current" | "upcoming";
-	logo?: string;
 };
 
 export type HobbyCard = {
@@ -104,50 +102,28 @@ export const aboutConfig = {
 export const journeyMilestones: JourneyMilestone[] = [
 	{
 		id: "class-10",
-		period: "Year • Add details",
+		period: "2021",
 		title: "Class 10th",
-		institution: "School Name (add your school)",
-		description:
-			"Built the foundation for my academic journey and developed an early curiosity for technology and problem-solving.",
-		achievements: ["Add a key achievement or highlight", "Add another milestone detail"],
+		institution: "Kendriya Vidyalaya No.1, Bhopal",
+		grade: "94.6%",
 		status: "completed",
 	},
 	{
 		id: "class-12",
-		period: "Year • Add details",
+		period: "2023",
 		title: "Class 12th",
-		institution: "School Name (add your school)",
-		description:
-			"Continued exploring my interests and chose a path that led me deeper into computing and engineering.",
-		achievements: ["Add a key achievement or highlight", "Add another milestone detail"],
+		institution: "Kendriya Vidyalaya No.1,Bhopal",
+		grade: "84.6%",
 		status: "completed",
 	},
 	{
 		id: "college",
 		period: "2023 — Present",
-		title: "B.Tech in Computer Science and Engineering",
+		title: "B.Tech CSE",
 		institution: "VIT Bhopal University",
-		description:
-			"Strengthening my fundamentals in computer science while building projects, practicing DSA, and exploring full-stack development.",
-		achievements: [
-			"Building real-world development projects",
-			"Practicing DSA and core CS fundamentals",
-		],
+		grade: "8.68 GPA",
 		status: "current",
-	},
-	{
-		id: "career",
-		period: "Future milestone",
-		title: "Professional Career",
-		institution: "Company Name (to be added)",
-		description:
-			"The next chapter: applying my skills in a professional environment, contributing to meaningful products, and growing with a team.",
-		achievements: [
-			"Role / position (add later)",
-			"Responsibilities and impact (add later)",
-		],
-		status: "upcoming",
-	},
+	}
 ];
 
 export const beyondCodeConfig = {
