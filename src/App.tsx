@@ -34,9 +34,9 @@ function App() {
 				<About />
 				<Skill />
 				<Project />
-				<Resume />
+				{/* <Resume /> */}
 				<ContactMe />
-				<Footer />
+				{/* <Footer /> */}
 			</div>
 		</div>
 	);
