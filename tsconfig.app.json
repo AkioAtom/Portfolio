@@ -23,7 +23,6 @@
 		"noFallthroughCasesInSwitch": true,
 
 		// for shadcn
-		"baseUrl": ".",
 		"paths": {
 			"@/*": ["./src/*"]
 		}
