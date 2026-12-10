@@ -22,17 +22,19 @@ function Hero() {
 	return (
 		<div
 			id="hero"
-			className="relative min-h-screen w-full flex justify-center items-center"
+			className="relative min-h-screen w-full flex justify-center items-center px-4"
 		>
-			<div className="flex flex-col items-center">
+			<div className="flex w-full max-w-272 mx-auto flex-col items-center">
 				<h1 className="text-white/90 text-[80px] font-bold text-center leading-none m-0">
 					{personalInfo.name}
 				</h1>
-				<div className="text-white/40 text-[80px] font-bold leading-none -mt-1">
-					{personalInfo.title}
+				<div className="text-white/40 text-[80px] font-bold leading-none -mt-1 text-center">
+					Full Stack Developer
 				</div>
-				<p className="text-white/70 mb-4 mt-6 text-center lg:text-2xl px-4 w-162.5">
-					{personalInfo.tagline}
+				<p className="text-white/70 mb-4 mt-6 text-center lg:text-2xl px-4 w-full max-w-162.5">
+					I build intuitive user interfaces and engineer scalable
+					backend systems, turning ideas into reliable, user-focused
+					digital experiences.
 				</p>
 				<div className="flex flex-col sm:flex-row items-center gap-5 font-medium pb-5">
 					<button

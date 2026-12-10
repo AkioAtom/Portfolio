@@ -5,10 +5,10 @@ function Resume() {
 	const { resume } = portfolioData;
 
 	return (
-		<section id="resume" className="relative w-full min-h-full my-37.5 flex items-center justify-center px-6">
+		<section id="resume" className="relative w-full min-h-full my-37.5 flex items-center justify-center px-4 sm:px-6">
 			<div
 				className="
-					w-full max-w-4xl
+					w-full max-w-272 mx-auto
 					rounded-3xl
 					border border-white/10
 					bg-white/3
