@@ -1,0 +1,333 @@
+{
+	"personalInfo": {
+		"name": "Harsh Kushwaha",
+		"title": "Full Stack Developer",
+		"handle": "AkioAtom",
+		"tagline": "I build intuitive user interfaces and engineer scalable backend systems, turning ideas into reliable, user-focused digital experiences.",
+		"bio": "I'm a passionate full-stack developer focused on building modern, scalable, and user-friendly web applications. I specialize in React, TypeScript, Node.js, and Tailwind CSS, creating seamless digital experiences with clean code, smooth interactions, and intuitive design.",
+		"location": "India",
+		"email": "hkushwaha21305@gmail.com",
+		"profileImage": "photo.png",
+		"logo": "favicon.svg"
+	},
+	"socialLinks": [
+		{
+			"id": "github",
+			"label": "GitHub",
+			"url": "https://github.com/AkioAtom"
+		},
+		{
+			"id": "linkedin",
+			"label": "LinkedIn",
+			"url": "https://www.linkedin.com/in/harsh-kushwaha-697ba3289/"
+		},
+		{
+			"id": "twitter",
+			"label": "Twitter",
+			"url": "https://x.com/Akio21305"
+		},
+		{
+			"id": "leetcode",
+			"label": "LeetCode",
+			"url": "https://leetcode.com/u/HarshK213/"
+		}
+	],
+	"navigation": [
+		{
+			"label": "Home",
+			"sectionId": "hero"
+		},
+		{
+			"label": "About",
+			"sectionId": "about"
+		},
+		{
+			"label": "Skills",
+			"sectionId": "skills"
+		},
+		{
+			"label": "Projects",
+			"sectionId": "projects"
+		},
+		{
+			"label": "Contact",
+			"sectionId": "contact"
+		}
+	],
+	"hero": {
+		"primaryCta": {
+			"label": "Let's Connect",
+			"targetSectionId": "contact"
+		},
+		"secondaryCta": {
+			"label": "What I've Crafted",
+			"targetSectionId": "projects"
+		},
+		"socialLinkIds": ["github", "linkedin", "leetcode"]
+	},
+	"about": {
+		"heading": "About Me",
+		"stats": [
+			{
+				"value": "10+",
+				"label": "Projects Built"
+			},
+			{
+				"value": "250+",
+				"label": "DSA Problems"
+			},
+			{
+				"value": "2+",
+				"label": "Years Learning"
+			},
+			{
+				"value": "System Design",
+				"label": "Currently Learning",
+				"isText": true
+			}
+		]
+	},
+	"skills": {
+		"heading": "Skills & Tools",
+		"categories": [
+			{
+				"category": "Languages",
+				"skills": [
+					{
+						"name": "C++",
+						"icon": "SiCplusplus",
+						"iconColor": "text-blue-400"
+					},
+					{
+						"name": "Python",
+						"icon": "SiPython",
+						"iconColor": "text-yellow-400"
+					},
+					{
+						"name": "JavaScript",
+						"icon": "SiJavascript",
+						"iconColor": "text-yellow-300"
+					},
+					{
+						"name": "TypeScript",
+						"icon": "SiTypescript",
+						"iconColor": "text-blue-500"
+					}
+				]
+			},
+			{
+				"category": "Frontend",
+				"skills": [
+					{
+						"name": "HTML5",
+						"icon": "SiHtml5",
+						"iconColor": "text-orange-500"
+					},
+					{
+						"name": "CSS3",
+						"icon": "SiCss",
+						"iconColor": "text-blue-400"
+					},
+					{
+						"name": "React.js",
+						"icon": "SiReact",
+						"iconColor": "text-cyan-400"
+					},
+					{
+						"name": "Tailwind CSS",
+						"icon": "SiTailwindcss",
+						"iconColor": "text-cyan-300"
+					},
+					{
+						"name": "Shadcn UI",
+						"icon": "SiShadcnui",
+						"iconColor": "text-white"
+					},
+					{
+						"name": "Vite",
+						"icon": "SiVite",
+						"iconColor": "text-purple-400"
+					}
+				]
+			},
+			{
+				"category": "Backend",
+				"skills": [
+					{
+						"name": "Node.js",
+						"icon": "SiNodedotjs",
+						"iconColor": "text-green-500"
+					},
+					{
+						"name": "Express.js",
+						"icon": "SiExpress",
+						"iconColor": "text-white"
+					},
+					{
+						"name": "Next.js",
+						"icon": "SiNextdotjs",
+						"iconColor": "text-white"
+					},
+					{
+						"name": "REST APIs",
+						"icon": "SiPostman",
+						"iconColor": "text-orange-500"
+					}
+				]
+			},
+			{
+				"category": "Database",
+				"skills": [
+					{
+						"name": "MongoDB",
+						"icon": "SiMongodb",
+						"iconColor": "text-green-500"
+					},
+					{
+						"name": "MySQL",
+						"icon": "SiMysql",
+						"iconColor": "text-blue-500"
+					}
+				]
+			},
+			{
+				"category": "Tools",
+				"skills": [
+					{
+						"name": "Git",
+						"icon": "SiGit",
+						"iconColor": "text-orange-500"
+					},
+					{
+						"name": "GitHub",
+						"icon": "SiGithub",
+						"iconColor": "text-white"
+					},
+					{
+						"name": "VS Code",
+						"icon": "VscCode",
+						"iconColor": "text-blue-400"
+					},
+					{
+						"name": "Linux",
+						"icon": "SiLinux",
+						"iconColor": "text-yellow-300"
+					},
+					{
+						"name": "Zed",
+						"icon": "SiZedindustries",
+						"iconColor": "text-cyan-400"
+					},
+					{
+						"name": "Docker",
+						"icon": "SiDocker",
+						"iconColor": "text-blue-400"
+					}
+				]
+			}
+		]
+	},
+	"projects": {
+		"heading": "Projects",
+		"items": [
+			{
+				"name": "LinkForge",
+				"about": "A web application for creating and managing links, designed to provide a simple and efficient link-sharing experience.",
+				"features": [
+					{
+						"name": "Link Management",
+						"about": "Create and manage links through a streamlined interface.",
+						"icon": "Search"
+					},
+					{
+						"name": "Responsive UI",
+						"about": "A clean interface designed for different screen sizes.",
+						"icon": "Cloud"
+					}
+				],
+				"tags": ["React", "TypeScript", "Tailwind CSS"],
+				"code": "https://github.com/AkioAtom/LinkForge"
+			},
+			{
+				"name": "Mystery Message",
+				"about": "An anonymous messaging application that allows users to receive messages while maintaining their privacy.",
+				"features": [
+					{
+						"name": "Authentication",
+						"about": "Secure login and signup functionality for users.",
+						"icon": "Shield"
+					},
+					{
+						"name": "Anonymous Messaging",
+						"about": "Receive messages without revealing the sender's identity.",
+						"icon": "Bot"
+					}
+				],
+				"tags": ["React", "TypeScript", "Tailwind CSS"],
+				"code": "https://github.com/AkioAtom/Mystery_Msg"
+			},
+			{
+				"name": "CollabSphere",
+				"about": "A collaboration platform for developers to discover teammates, share ideas, and work together on projects.",
+				"features": [
+					{
+						"name": "Project Matching",
+						"about": "Discover potential teammates based on shared interests and skills.",
+						"icon": "Search"
+					},
+					{
+						"name": "Collaboration",
+						"about": "Support teamwork and project coordination in one place.",
+						"icon": "Cloud"
+					}
+				],
+				"tags": ["Next.js", "MongoDB", "Tailwind CSS", "Socket.io"],
+				"code": "https://github.com/AkioAtom/CollabSphere"
+			}
+		]
+	},
+	"education": [
+		{
+			"standard": "B.Tech - Computer Science",
+			"institute": "VIT Bhopal University",
+			"result": "8.68 CGPA",
+			"from": "2023",
+			"to": "2027"
+		},
+		{
+			"standard": "12th",
+			"institute": "Kendriya Vidyalaya No.1, Bhopal",
+			"result": "84.6%",
+			"from": "2022",
+			"to": "2023"
+		},
+		{
+			"standard": "10th",
+			"institute": "Kendriya Vidyalaya No.1, Bhopal",
+			"result": "94.6%",
+			"from": "2019",
+			"to": "2020"
+		}
+	],
+	"resume": {
+		"navLabel": "Resume",
+		"url": "https://github.com/AkioAtom/Resume/blob/main/Harsh_Kushwaha_Resume.pdf",
+		"navUrl": "https://github.com/HarshK213/Resume/blob/main/Harsh_Kushwaha_Resume.pdf",
+		"heading": "Want to know more",
+		"headingAccent": "?",
+		"description": "Download my resume for a detailed look at my experience, skills, projects, and education.",
+		"buttonLabel": "View Resume"
+	},
+	"contact": {
+		"heading": "Get in Touch",
+		"headingAccent": ".",
+		"description": "Have a project in mind or just want to say hello?",
+		"socialLinkIds": ["github", "linkedin", "twitter"],
+		"ctaLabel": "Send me an email"
+	},
+	"footer": {
+		"year": 2026,
+		"rightsText": "All right reserved",
+		"socialLinkIds": ["github", "linkedin", "twitter"]
+	}
+}

@@ -1,64 +1,30 @@
 import ProjectCard from "@/components/ui/ProjectCard";
 import type { ProjectProps } from "@/components/ui/ProjectCard";
-import { Shield, Bot, Search, Cloud } from "lucide-react";
+import { Shield, Bot, Search, Cloud, type LucideIcon } from "lucide-react";
+import portfolioData from "@/data/portfolio";
+
+const FEATURE_ICONS: Record<string, LucideIcon> = {
+	Shield,
+	Bot,
+	Search,
+	Cloud,
+};
 
 function Project() {
-	const Projects: ProjectProps[] = [
-		{
-			name: "LinkForge",
-			about: "A web application for creating and managing links, designed to provide a simple and efficient link-sharing experience.",
-			features: [
-				{
-					name: "Link Management",
-					about: "Create and manage links through a streamlined interface.",
-					icon: Search,
-				},
-				{
-					name: "Responsive UI",
-					about: "A clean interface designed for different screen sizes.",
-					icon: Cloud,
-				},
-			],
-			tags: ["React", "TypeScript", "Tailwind CSS"],
-			code: "https://github.com/AkioAtom/LinkForge",
-		},
-		{
-			name: "Mystery Message",
-			about: "An anonymous messaging application that allows users to receive messages while maintaining their privacy.",
-			features: [
-				{
-					name: "Authentication",
-					about: "Secure login and signup functionality for users.",
-					icon: Shield,
-				},
-				{
-					name: "Anonymous Messaging",
-					about: "Receive messages without revealing the sender's identity.",
-					icon: Bot,
-				},
-			],
-			tags: ["React", "TypeScript", "Tailwind CSS"],
-			code: "https://github.com/AkioAtom/Mystery_Msg",
-		},
-		{
-			name: "CollabSphere",
-			about: "A collaboration platform for developers to discover teammates, share ideas, and work together on projects.",
-			features: [
-				{
-					name: "Project Matching",
-					about: "Discover potential teammates based on shared interests and skills.",
-					icon: Search,
-				},
-				{
-					name: "Collaboration",
-					about: "Support teamwork and project coordination in one place.",
-					icon: Cloud,
-				},
-			],
-			tags: ["Next.js", "MongoDB", "Tailwind CSS", "Socket.io"],
-			code: "https://github.com/AkioAtom/CollabSphere",
-		},
-	];
+	const { projects } = portfolioData;
+
+	const projectItems: ProjectProps[] = projects.items.map((project) => ({
+		name: project.name,
+		about: project.about,
+		features: project.features.map((feature) => ({
+			name: feature.name,
+			about: feature.about,
+			icon: FEATURE_ICONS[feature.icon],
+		})),
+		tags: project.tags,
+		code: project.code,
+		live_demo: project.live_demo,
+	}));
 
 	return (
 		<section
@@ -71,13 +37,13 @@ function Project() {
 				<span className="absolute bottom-0 left-0 w-3 sm:w-4 h-3 sm:h-4 border-b-2 border-l-2 border-white" />
 
 				<h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white font-[Doto]">
-					Projects
+					{projects.heading}
 				</h2>
 			</div>
 
 			{/* Projects */}
 			<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-				{Projects.map((project) => (
+				{projectItems.map((project) => (
 					<ProjectCard key={project.name} project={project} />
 				))}
 			</div>

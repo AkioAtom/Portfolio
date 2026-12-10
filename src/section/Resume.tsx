@@ -1,6 +1,9 @@
 import { FileText } from "lucide-react";
+import portfolioData from "@/data/portfolio";
 
 function Resume() {
+	const { resume } = portfolioData;
+
 	return (
 		<section id="resume" className="relative w-full min-h-full my-37.5 flex items-center justify-center px-6">
 			<div
@@ -19,8 +22,8 @@ function Resume() {
 			>
 				{/* Heading */}
 				<h2 className="text-4xl md:text-6xl font-bold text-white leading-tight">
-					Want to know more
-					<span className="text-red-500">?</span>
+					{resume.heading}
+					<span className="text-red-500">{resume.headingAccent}</span>
 				</h2>
 
 				{/* Description */}
@@ -33,13 +36,12 @@ function Resume() {
 						leading-relaxed
 					"
 				>
-					Download my resume for a detailed look at my experience,
-					skills, projects, and education.
+					{resume.description}
 				</p>
 
 				{/* Button */}
 				<a
-					href="https://github.com/AkioAtom/Resume/blob/main/Harsh_Kushwaha_Resume.pdf"
+					href={resume.url}
 					target="_blank"
 					rel="noopener noreferrer"
 					className="
@@ -57,7 +59,7 @@ function Resume() {
 					"
 				>
 					<FileText size={20} />
-					View Resume
+					{resume.buttonLabel}
 				</a>
 			</div>
 		</section>
