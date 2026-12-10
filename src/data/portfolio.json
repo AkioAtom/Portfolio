@@ -5,10 +5,11 @@
 		"handle": "AkioAtom",
 		"tagline": "I build intuitive user interfaces and engineer scalable backend systems, turning ideas into reliable, user-focused digital experiences.",
 		"bio": "I'm a passionate full-stack developer focused on building modern, scalable, and user-friendly web applications. I specialize in React, TypeScript, Node.js, and Tailwind CSS, creating seamless digital experiences with clean code, smooth interactions, and intuitive design.",
-		"location": "India",
+		"location": "Bhopal, Madhya Pradesh, India",
 		"email": "hkushwaha21305@gmail.com",
 		"profileImage": "photo.png",
-		"logo": "favicon.svg"
+		"logo": "favicon.svg",
+		"resume": "Harsh_Kushwaha_Resume.pdf"
 	},
 	"socialLinks": [
 		{
@@ -20,11 +21,6 @@
 			"id": "linkedin",
 			"label": "LinkedIn",
 			"url": "https://www.linkedin.com/in/harsh-kushwaha-697ba3289/"
-		},
-		{
-			"id": "twitter",
-			"label": "Twitter",
-			"url": "https://x.com/Akio21305"
 		},
 		{
 			"id": "leetcode",
@@ -311,8 +307,8 @@
 	],
 	"resume": {
 		"navLabel": "Resume",
-		"url": "https://github.com/AkioAtom/Resume/blob/main/Harsh_Kushwaha_Resume.pdf",
-		"navUrl": "https://github.com/HarshK213/Resume/blob/main/Harsh_Kushwaha_Resume.pdf",
+		"url": "Harsh_Kushwaha_Resume.pdf",
+		"navUrl": "Harsh_Kushwaha_Resume.pdf",
 		"heading": "Want to know more",
 		"headingAccent": "?",
 		"description": "Download my resume for a detailed look at my experience, skills, projects, and education.",

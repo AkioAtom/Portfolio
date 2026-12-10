@@ -1,14 +1,19 @@
 import { motion } from "motion/react";
 import { ArrowUpRight, Code2, Mail, FileText, MapPin } from "lucide-react";
 import ParticleText from "@/components/ui/ParticleText";
+import portfolioData from "@/data/portfolio";
 
 export default function ContactMe() {
 	const currentYear = new Date().getFullYear();
+	const { personalInfo, resume, navigation, socialLinks } = portfolioData;
 
 	return (
-		<footer className="relative w-full bg-[#050505] overflow-hidden pt-24 pb-8 border-t border-white/5">
+		<section
+			id="contact"
+			className="relative w-full bg-[#050505] overflow-hidden pt-24 pb-8 border-t border-white/5"
+		>
 			{/* Background ambient glow */}
-			<div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-white/[0.02] blur-[120px] rounded-full pointer-events-none" />
+			<div className="absolute top-0 left-1/2 -translate-x-1/2 w-200 h-100 bg-white/2 blur-[120px] rounded-full pointer-events-none" />
 
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col gap-20">
 				{/* Top Section: Contact & Resume */}
@@ -34,23 +39,23 @@ export default function ContactMe() {
 						</h2>
 
 						<a
-							href="mailto:your.email@example.com"
+							href="mailto:{personalInfo.email}"
 							className="group flex items-center gap-3 text-xl sm:text-2xl text-white/80 hover:text-white transition-colors mt-4 border-b border-white/20 pb-2"
 						>
-							your.email@example.com
+							{personalInfo.email}
 							<ArrowUpRight className="w-5 h-5 text-white/40 group-hover:text-red-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
 						</a>
 
 						<div className="flex flex-wrap items-center gap-4 mt-6">
 							<a
-								href="mailto:your.email@example.com"
+								href="mailto:{personalInfo.email}"
 								className="flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black font-medium hover:bg-white/90 transition-colors"
 							>
 								<Mail size={18} />
 								Email me
 							</a>
 							<a
-								href="/resume.pdf" // Update with your actual resume path
+								href={resume.url} // Update with your actual resume path
 								target="_blank"
 								className="flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 text-white font-medium hover:bg-white/10 transition-colors"
 							>
@@ -66,37 +71,31 @@ export default function ContactMe() {
 						whileInView={{ opacity: 1, scale: 1 }}
 						viewport={{ once: true }}
 						transition={{ duration: 0.8, delay: 0.2 }}
-						className="relative h-[300px] sm:h-[400px] w-full flex items-center justify-center lg:justify-end lg:pr-12"
+						className="relative h-75 sm:h-100 w-full flex items-center justify-center lg:justify-end lg:pr-12"
 					>
 						{/* Abstract visual representation of your resume/image */}
 						<div className="relative w-64 h-80 sm:w-72 sm:h-96">
-							{/* Back Card (Resume) */}
-							<div className="absolute top-0 right-0 w-full h-full bg-white rounded-2xl rotate-6 translate-x-4 -translate-y-4 shadow-2xl overflow-hidden border border-white/20">
-								<div className="p-6 flex flex-col gap-3 opacity-30">
-									<div className="h-4 w-1/2 bg-black/20 rounded" />
-									<div className="h-2 w-full bg-black/10 rounded" />
-									<div className="h-2 w-5/6 bg-black/10 rounded" />
-									<div className="h-2 w-full bg-black/10 rounded" />
-									<div className="mt-4 h-20 w-full bg-black/10 rounded" />
-									<div className="h-2 w-full bg-black/10 rounded" />
-									<div className="h-2 w-4/5 bg-black/10 rounded" />
-								</div>
-							</div>
+							{/* Back Card (Resume) - subtle rotated layer behind
+							<div className="absolute top-0 right-0 w-full h-full bg-white rounded-2xl rotate-6 translate-x-4 -translate-y-4 shadow-2xl overflow-hidden border border-white/20" /> */}
 
-							{/* Front Card (Profile Image) */}
-							<div className="absolute bottom-0 left-0 w-full h-full bg-[#111] rounded-2xl -rotate-3 shadow-2xl overflow-hidden border border-white/10 group">
-								<img
-									src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop" // Replace with your image
-									alt="Harsh Kushwaha"
-									className="w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700"
-								/>
-								<div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-								<div className="absolute bottom-4 left-4 right-4">
-									<p className="text-white font-medium text-lg">
-										Harsh Kushwaha
+							{/* Front Card (Profile) */}
+							<div className="absolute bottom-0 left-0 w-full h-full bg-white/10 rounded-2xl shadow-2xl overflow-hidden border border-white/20 flex flex-col items-center justify-center gap-4 p-6">
+								{/* Circular Photo */}
+								<div className="size-60 rounded-full overflow-hidden shadow-lg ring-1 ring-black/5 group">
+									<img
+										src="zoro.jpg" // Replace with your image
+										alt="Harsh Kushwaha"
+										className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+									/>
+								</div>
+
+								{/* Info below the photo */}
+								<div className="text-center">
+									<p className="font-semibold text-lg">
+										{personalInfo.name}
 									</p>
-									<p className="text-white/50 text-sm font-mono">
-										Full-stack Developer
+									<p className="text-gray-500 text-sm font-mono">
+										{personalInfo.title}
 									</p>
 								</div>
 							</div>
@@ -104,15 +103,20 @@ export default function ContactMe() {
 					</motion.div>
 				</div>
 				{/* Divider */}
-				<div className="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-				{/* Bottom Section: Links & Footer */}
+				<div className="w-full h-px bg-linear-to-r from-transparent via-white/10 to-transparent" />
+				{/* Bottom Section: Links & footer */}
 				<div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
 					{/* Brand & Location */}
 					<div className="md:col-span-5 flex flex-col gap-4">
 						<div className="flex items-center gap-2">
-							<div className="h-8 w-8 rounded-full bg-red-500/20 flex items-center justify-center border border-red-500/30">
+							{/* <div className="h-8 w-8 rounded-full bg-red-500/20 flex items-center justify-center border border-red-500/30">
 								<Code2 size={16} className="text-red-400" />
-							</div>
+							</div> */}
+							<img
+								src="zoro.jpg"
+								alt="zoro"
+								className="h-8 w-8 rounded-full "
+							/>
 							<span className="text-white font-bold text-xl tracking-tight">
 								HK.
 							</span>
@@ -124,7 +128,7 @@ export default function ContactMe() {
 						</p>
 						<div className="flex items-center gap-2 text-white/30 text-xs font-mono mt-2">
 							<MapPin size={14} />
-							<span>Bhopal, Madhya Pradesh</span>
+							<span>{personalInfo.location}</span>
 						</div>
 					</div>
 
@@ -136,17 +140,15 @@ export default function ContactMe() {
 								Sections
 							</h4>
 							<div className="flex flex-col gap-3">
-								{["Work", "About", "Beyond", "Contact"].map(
-									(item) => (
-										<a
-											key={item}
-											href={`#${item.toLowerCase()}`}
-											className="text-white/40 text-sm hover:text-white transition-colors"
-										>
-											{item}
-										</a>
-									),
-								)}
+								{navigation.map((item) => (
+									<a
+										key={item.label}
+										href={`#${item.sectionId}`}
+										className="text-white/40 text-sm hover:text-white transition-colors"
+									>
+										{item.label}
+									</a>
+								))}
 							</div>
 						</div>
 
@@ -156,44 +158,23 @@ export default function ContactMe() {
 								Elsewhere
 							</h4>
 							<div className="flex flex-col gap-3">
+								{socialLinks.map((item) => (
+									<a
+										key={item.label}
+										href={item.url}
+										target="_blank"
+										rel="noreferrer"
+										className="group flex items-center justify-between text-white/40 text-sm hover:text-white transition-colors"
+									>
+										<span>{item.label}</span>
+										<ArrowUpRight
+											size={14}
+											className="opacity-0 group-hover:opacity-100 transition-opacity"
+										/>
+									</a>
+								))}
 								<a
-									href="https://github.com"
-									target="_blank"
-									rel="noreferrer"
-									className="group flex items-center justify-between text-white/40 text-sm hover:text-white transition-colors"
-								>
-									<span>GitHub</span>
-									<ArrowUpRight
-										size={14}
-										className="opacity-0 group-hover:opacity-100 transition-opacity"
-									/>
-								</a>
-								<a
-									href="https://linkedin.com"
-									target="_blank"
-									rel="noreferrer"
-									className="group flex items-center justify-between text-white/40 text-sm hover:text-white transition-colors"
-								>
-									<span>LinkedIn</span>
-									<ArrowUpRight
-										size={14}
-										className="opacity-0 group-hover:opacity-100 transition-opacity"
-									/>
-								</a>
-								<a
-									href="https://leetcode.com"
-									target="_blank"
-									rel="noreferrer"
-									className="group flex items-center justify-between text-white/40 text-sm hover:text-white transition-colors"
-								>
-									<span>LeetCode</span>
-									<ArrowUpRight
-										size={14}
-										className="opacity-0 group-hover:opacity-100 transition-opacity"
-									/>
-								</a>
-								<a
-									href="mailto:your.email@example.com"
+									href="mailto:{personalInfo.email}"
 									className="group flex items-center justify-between text-white/40 text-sm hover:text-white transition-colors"
 								>
 									<span>Email</span>
@@ -206,11 +187,13 @@ export default function ContactMe() {
 						</div>
 					</div>
 				</div>
-				//{" "}
-				<ParticleText className="text-2xl" text="AkioAtom" />
+				// <ParticleText className="text-2xl" text="AkioAtom" />
 				{/* Copyright Bar */}
 				<div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-white/5 text-xs text-white/30 font-mono">
-					<p>© {currentYear} Harsh Kushwaha. All rights reserved.</p>
+					<p>
+						© {currentYear} {personalInfo.name}. All rights
+						reserved.
+					</p>
 					<div className="flex items-center gap-6">
 						<a
 							href="#"
@@ -227,6 +210,6 @@ export default function ContactMe() {
 					</div>
 				</div>
 			</div>
-		</footer>
+		</section>
 	);
 }
