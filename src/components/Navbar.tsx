@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { motion } from "motion/react";
 
 const SECTION_IDS: Record<string, string> = {
 	Home: "hero",
@@ -21,19 +22,32 @@ const NavButton = ({
 		<button
 			onClick={onClick}
 			className={`
-				px-2 py-1
-				rounded-2xl
-				text-sm md:text-base
-				transition-all duration-300
-				border
-				${
+                relative z-10
+                px-2 py-1
+                rounded-2xl
+                text-sm md:text-base
+                transition-colors duration-300
+                border
+                ${
 					active
-						? "bg-red-500/10 border-red-500/40 text-white"
+						? "border-red-500/40 text-white"
 						: "border-transparent text-white/60 hover:text-white hover:bg-white/3"
 				}
-			`}
+            `}
 		>
-			{name}
+			{active && (
+				<motion.div
+					layoutId="activeNav"
+					className="absolute inset-0 rounded-2xl bg-red-500/10"
+					transition={{
+						type: "spring",
+						stiffness: 200,
+						damping: 25,
+					}}
+				/>
+			)}
+
+			<span className="relative z-10">{name}</span>
 		</button>
 	);
 };
@@ -59,6 +73,7 @@ const Navbar = () => {
 				},
 				{ rootMargin: "-40% 0px -55% 0px" },
 			);
+
 			observer.observe(el);
 			observers.push(observer);
 		});
@@ -68,6 +83,7 @@ const Navbar = () => {
 
 	const handleNavClick = (sectionId: string) => {
 		const el = document.getElementById(sectionId);
+
 		if (el) {
 			el.scrollIntoView({ behavior: "smooth" });
 		}
@@ -79,11 +95,11 @@ const Navbar = () => {
 		<div className="fixed top-0 left-0 w-full z-50 px-4 py-2 flex justify-center">
 			<div
 				className="
-					w-full max-w-5xl
-					rounded-3xl
-					px-2
-					flex items-center justify-between
-				"
+                    w-full max-w-5xl
+                    rounded-3xl
+                    px-2
+                    flex items-center justify-between
+                "
 			>
 				{/* Left */}
 				<div className="flex items-center">
@@ -98,9 +114,9 @@ const Navbar = () => {
 
 				{/* Center */}
 				<div className="hidden lg:flex items-center gap-2 bg-black-gradient p-2 rounded-full">
-					{navItems.map((name, idx) => (
+					{navItems.map((name) => (
 						<NavButton
-							key={idx}
+							key={name}
 							name={name}
 							active={SECTION_IDS[name] === activeSection}
 							onClick={() => handleNavClick(SECTION_IDS[name])}
@@ -111,13 +127,13 @@ const Navbar = () => {
 				{/* Right */}
 				<button
 					className="
-						px-2.5
-						py-1.5
-						rounded-full
-						bg-white-mat
-						text-black-mat
-						font-semibold
-					"
+                        px-2.5
+                        py-1.5
+                        rounded-full
+                        bg-white-mat
+                        text-black-mat
+                        font-semibold
+                    "
 					onClick={() =>
 						window.open(
 							"https://github.com/HarshK213/Resume/blob/main/Harsh_Kushwaha_Resume.pdf",
