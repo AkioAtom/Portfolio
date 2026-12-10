@@ -95,7 +95,7 @@ const Navbar = () => {
 		<div className="fixed top-0 left-0 w-full z-50 px-4 py-2 flex justify-center">
 			<div
 				className="
-                    w-full max-w-5xl
+                    w-full max-w-272
                     rounded-3xl
                     px-2
                     flex items-center justify-between
