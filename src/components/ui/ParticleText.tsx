@@ -1014,7 +1014,7 @@ const ParticleText = ({
 	return (
 		<div
 			ref={containerRef}
-			className={`relative isolate block h-full min-h-[240px] w-full overflow-hidden touch-pan-y ${className}`.trim()}
+			className={`relative isolate block h-full min-h-60 w-full overflow-hidden touch-pan-y ${className}`.trim()}
 			style={style}
 		>
 			<canvas

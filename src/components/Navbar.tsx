@@ -129,10 +129,7 @@ const Navbar = () => {
                         font-semibold
                     "
 					onClick={() =>
-						window.open(
-							portfolioData.resume.navUrl,
-							"_blank",
-						)
+						window.open(portfolioData.resume.navUrl, "_blank")
 					}
 				>
 					{portfolioData.resume.navLabel}
