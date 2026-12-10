@@ -8,6 +8,7 @@ import ContactMe from "./section/ContactMe";
 import Resume from "./section/Resume";
 import Footer from "./components/Footer";
 import Particles from "./components/ui/particles.background";
+import Skill from "./section/Skill";
 
 function App() {
 	return (
@@ -31,7 +32,7 @@ function App() {
 				<Navbar />
 				<Hero />
 				<About />
-				{/* <Skill /> */}
+				<Skill />
 				<Project />
 				<Resume />
 				<ContactMe />

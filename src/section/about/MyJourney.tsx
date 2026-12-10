@@ -16,7 +16,7 @@ function MyJourney() {
 				{/* Left column */}
 				<motion.div {...reveal(0)} className="lg:col-span-5 lg:pr-6">
 					<h3 className="text-4xl sm:text-5xl font-semibold text-white leading-[1.05] tracking-tight">
-						Path
+						Journey So Far..
 					</h3>
 					<p className="mt-3 text-white/45 text-sm sm:text-base leading-relaxed max-w-[16rem]">
 						Education, growth, and the road ahead.

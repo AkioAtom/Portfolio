@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="100%" height="100%">
+  <!-- Left blue triangle -->
+  <polygon points="70,400 205,260 340,400" fill="#0033CC"/>
+  
+  <!-- Right blue triangle -->
+  <polygon points="610,400 745,260 880,400" fill="#0033CC"/>
+  
+  <!-- Central red chevron -->
+  <polygon points="70,60 330,100 475,255 620,100 880,60 475,480" fill="#E31B23"/>
+</svg>

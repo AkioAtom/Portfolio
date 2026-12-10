@@ -59,7 +59,11 @@ export const aboutConfig = {
 			"My interest in software development comes from the mix of creativity and problem-solving it demands. Whether I'm shaping an interface or designing backend logic, I enjoy the process of breaking down complex problems into clean, workable solutions.",
 			"I'm constantly learning, experimenting with new tools, and refining my fundamentals. For me, growth as a developer comes from building consistently, staying curious, and exploring technologies that push me to think better.",
 		],
-		highlights: ["Problem Solver", "Full Stack Developer", "Continuous Learner"],
+		highlights: [
+			"Problem Solver",
+			"Full Stack Developer",
+			"Continuous Learner",
+		],
 	},
 	stats: [
 		{
@@ -123,61 +127,69 @@ export const journeyMilestones: JourneyMilestone[] = [
 		institution: "VIT Bhopal University",
 		grade: "8.68 GPA",
 		status: "current",
-	}
+	},
 ];
 
 export const beyondCodeConfig = {
 	intro: {
 		eyebrow: "Beyond the Code",
 		title: "More than just a developer.",
-		description:
-			"Outside of building software, I enjoy the things that keep me creative, balanced, and curious. This space is a glimpse into the interests and experiences that shape how I think and who I am. (Replace this with your personal story.)",
 	},
+
+	// Keep your existing hobbies and replace placeholder details later.
 	hobbies: [
 		{
 			title: "Creative Exploration",
 			description: "Add a hobby you enjoy and what it means to you.",
-			image:
-				"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
+			image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
 		},
 		{
 			title: "Learning New Things",
 			description: "Add another hobby or interest outside coding.",
-			image:
-				"https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=80",
+			image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=80",
 		},
 	] satisfies HobbyCard[],
-	sports: {
-		title: "Sports & Activities",
-		description:
-			"Add the sports or physical activities you enjoy. This helps show your energy and balance outside of tech.",
-		items: ["Add a sport", "Add an activity", "Add another interest"],
+
+	// Personal philosophy
+	philosophy: {
+		text: "First make it happen. Then improve it.",
+		author: "Personal philosophy",
 	},
+
+	// Formula 1
+	f1: {
+		title: "Formula 1",
+		description: "The speed, competition, strategy and thrill of racing.",
+		logoImage: "mv.svg", // Replace with your SVG path
+		fanLine: "Max Verstappen fan.",
+		catchphrase: "Simply lovely.",
+	},
+
+	// Music
 	music: {
 		title: "Music",
 		description:
-			"A placeholder for the genres, artists, or playlists that keep you in flow. Add your real favorites when you're ready.",
-		genres: ["Lo-fi", "Focus", "Add your genre"],
+			"A mix of English and Hindi songs. Different languages, different vibes, but always something worth listening to.",
+		languages: ["English", "Hindi"],
+		playlistUrl:
+			"https://music.youtube.com/playlist?list=PLmLrlbBxNxrWf6qUFaTjtnFkfM41Gwyvf&si=7PnX7bulrTC65r_z&drli=1", // Add your YouTube Music playlist URL
 	},
-	travel: {
-		title: "Travel & Exploration",
+
+	// One Piece
+	onePiece: {
+		title: "One Piece",
+		quote: "If you don't take risks, you can't create a future.",
+		image: "onePiece.jpg", // Replace with your background image
+	},
+
+	// Linux & Arch
+	linux: {
+		title: "Linux & Ricing",
 		description:
-			"I enjoy discovering new places, perspectives, and experiences. Add your favorite destinations or travel memories here.",
-		image:
-			"https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80",
-	},
-	communities: {
-		title: "Communities & Extracurriculars",
-		description:
-			"Add clubs, communities, volunteering, or leadership experiences you’ve been part of.",
-		items: [
-			"Community / club name (add details)",
-			"Volunteer or extracurricular activity (add details)",
-			"Leadership or team experience (add details)",
-		],
-	},
-	quote: {
-		text: "Build with curiosity. Improve with consistency.",
-		author: "Personal philosophy (editable)",
+			"I enjoy exploring Linux, customizing my desktop environment, experimenting with window managers, and making my system truly my own. Tweaking configurations and building a setup from scratch is a hobby of its own.",
+		archLogo: "arch.svg",
+		tagline: "I use Arch BTW.",
+		subline: "Built, customized & configured.",
+		dotfilesUrl: "https://github.com/AkioAtom/dotfiles",
 	},
 };

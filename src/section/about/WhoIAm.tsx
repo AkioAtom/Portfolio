@@ -51,8 +51,7 @@ function CountUp({
 }
 
 const cardBase =
-	"rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-6 sm:p-7 transition-all duration-300 hover:bg-white/[0.05] hover:border-white/20";
-
+	"rounded-2xl bg-white/3 backdrop-blur-md p-6 sm:p-7 transition-all duration-300 hover:bg-white/[0.05]";
 
 type ContributionDay = {
 	date: string;
@@ -87,7 +86,8 @@ function GithubContributionGraph({ username }: { username: string }) {
 				);
 				if (!res.ok) throw new Error("Failed to load contributions");
 				const data = (await res.json()) as ContributionApiResponse;
-				if (!Array.isArray(data.contributions)) throw new Error("Invalid payload");
+				if (!Array.isArray(data.contributions))
+					throw new Error("Invalid payload");
 				setDays(data.contributions);
 			} catch (err) {
 				if ((err as Error).name === "AbortError") return;
@@ -104,7 +104,7 @@ function GithubContributionGraph({ username }: { username: string }) {
 			<img
 				src={`https://ghchart.rshah.org/ef4444/${username}`}
 				alt={`${username}'s GitHub contribution graph`}
-				className="w-full min-w-[680px] h-auto opacity-90"
+				className="w-full min-w-170 h-auto opacity-90"
 				loading="lazy"
 			/>
 		);
@@ -113,7 +113,7 @@ function GithubContributionGraph({ username }: { username: string }) {
 	// Loading skeleton
 	if (!days) {
 		return (
-			<div className="w-full min-w-[680px] h-[112px] rounded-md bg-white/[0.02] animate-pulse" />
+			<div className="w-full min-w-170 h-28 rounded-md bg-white/2 animate-pulse" />
 		);
 	}
 
@@ -142,7 +142,7 @@ function GithubContributionGraph({ username }: { username: string }) {
 	return (
 		<svg
 			viewBox={`0 0 ${width} ${height}`}
-			className="w-full min-w-[680px] h-auto block"
+			className="w-full min-w-170 h-auto block"
 			role="img"
 			aria-label={`${username}'s GitHub contribution graph`}
 		>
@@ -192,7 +192,8 @@ function WhoIAm() {
 					{intro.title}
 				</h3>
 				<p className="text-white/55 text-base sm:text-lg leading-relaxed max-w-2xl">
-					A snapshot of how I think, what I build, and what I'm growing into.
+					A snapshot of how I think, what I build, and what I'm
+					growing into.
 				</p>
 			</div>
 
@@ -227,7 +228,7 @@ function WhoIAm() {
 						{intro.highlights.map((item) => (
 							<span
 								key={item}
-								className="px-3 py-1.5 rounded-full text-sm text-white/75 border border-white/10 bg-white/[0.03]"
+								className="px-3 py-1.5 rounded-full text-sm text-white/75 bg-white/3"
 							>
 								{item}
 							</span>
@@ -241,14 +242,17 @@ function WhoIAm() {
 						<motion.article
 							key={stat.label}
 							{...reveal(0.05 + index * 0.05)}
-							className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-5 transition-all duration-300 hover:bg-white/[0.05] hover:border-white/20 flex flex-col justify-between min-h-[140px]"
+							className="rounded-2xl bg-white/3 backdrop-blur-md p-5 transition-all duration-300 hover:bg-white/5  flex flex-col justify-between min-h-35"
 						>
 							<p className="text-white/55 text-sm font-medium tracking-wide">
 								{stat.label}
 							</p>
 							<div>
 								<p className="text-3xl sm:text-4xl font-bold text-white leading-none">
-									<CountUp value={stat.value} suffix={stat.suffix} />
+									<CountUp
+										value={stat.value}
+										suffix={stat.suffix}
+									/>
 								</p>
 								<p className="mt-2.5 text-white/40 text-sm leading-relaxed">
 									{stat.description}
@@ -263,21 +267,26 @@ function WhoIAm() {
 						className={`${cardBase} sm:col-span-2 flex flex-col gap-5`}
 					>
 						<div>
-							<p className="text-white font-semibold text-lg">Currently Learning</p>
+							<p className="text-white font-semibold text-lg">
+								Currently Learning
+							</p>
 							<p className="text-white/45 text-sm mt-1">
-								Technologies and concepts I'm actively exploring.
+								Technologies and concepts I'm actively
+								exploring.
 							</p>
 						</div>
 						<div className="flex flex-wrap gap-2.5">
 							{currentlyLearning.map((item) => (
 								<span
 									key={item.name}
-									className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-black/20 text-sm text-white/80"
+									className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-black/20 text-sm text-white/80"
 								>
 									<span className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
 									<span>{item.name}</span>
 									{item.note && (
-										<span className="text-white/35 text-xs">/ {item.note}</span>
+										<span className="text-white/35 text-xs">
+											/ {item.note}
+										</span>
 									)}
 								</span>
 							))}
@@ -296,7 +305,8 @@ function WhoIAm() {
 								GitHub Contributions
 							</p>
 							<p className="text-white/45 text-sm mt-1">
-								A real snapshot of my coding consistency on GitHub.
+								A real snapshot of my coding consistency on
+								GitHub.
 							</p>
 						</div>
 						<a
@@ -310,7 +320,7 @@ function WhoIAm() {
 						</a>
 					</div>
 
-					<div className="w-full overflow-x-auto rounded-xl border border-white/5 bg-black/20 p-3 sm:p-4">
+					<div className="w-full overflow-x-auto rounded-xl bg-black/20 p-3 sm:p-4">
 						<GithubContributionGraph username={githubUsername} />
 					</div>
 					<p className="text-xs text-white/30 font-mono">
