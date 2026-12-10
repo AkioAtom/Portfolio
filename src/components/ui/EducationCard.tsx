@@ -19,7 +19,7 @@ function EducationCard({
 				w-full
 				rounded-2xl
 				border border-white/20
-				bg-white/3
+				bg-black-mat
 				backdrop-blur-md
 				p-6
 				flex flex-col gap-4

@@ -1,6 +1,24 @@
-import { Mail, MapPin, Github, Linkedin, Twitter } from "lucide-react";
+import ParticleText from "@/components/ui/ParticleText";
+import {
+	Mail,
+	MapPin,
+	Github,
+	Linkedin,
+	Twitter,
+	type LucideIcon,
+} from "lucide-react";
+import portfolioData, { getSocialLinks } from "@/data/portfolio";
+
+const SOCIAL_ICONS: Record<string, LucideIcon> = {
+	github: Github,
+	linkedin: Linkedin,
+	twitter: Twitter,
+};
 
 function ContactMe() {
+	const { personalInfo, contact } = portfolioData;
+	const mailto = `mailto:${personalInfo.email}`;
+
 	return (
 		<section
 			id="contact"
@@ -9,13 +27,13 @@ function ContactMe() {
 			<div className="flex flex-col items-center text-center font-mono">
 				{/* Heading */}
 				<h2 className="text-xl md:text-6xl font-bold text-white">
-					Get in Touch
-					<span className="text-red-500">.</span>
+					{contact.heading}
+					<span className="text-red-500">{contact.headingAccent}</span>
 				</h2>
 
 				{/* Subtitle */}
 				<p className="mt-6 text-white/50 md:text-xl max-w-2xl">
-					Have a project in mind or just want to say hello?
+					{contact.description}
 				</p>
 
 				{/* Contact Info */}
@@ -24,47 +42,31 @@ function ContactMe() {
 						<Mail className="w-5 h-5 text-red-500" />
 
 						<a
-							href="mailto:hkushwaha21305@gmail.com"
+							href={mailto}
 							className="hover:text-white transition-colors duration-300"
 						>
-							hkushwaha21305@gmail.com
+							{personalInfo.email}
 						</a>
 					</div>
 
 					<div className="flex items-center justify-center gap-3">
 						<MapPin className="w-5 h-5 text-red-500" />
-						<span>India</span>
+						<span>{personalInfo.location}</span>
 					</div>
 				</div>
 
 				{/* Social Links */}
 				<div className="mt-12 flex flex-wrap justify-center gap-4">
-					<a
-						href="https://github.com/AkioAtom"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="
-							px-6 py-3
-							rounded-xl
-							border border-white/10
-							bg-white/3
-							text-white/70
-							backdrop-blur-md
-							hover:bg-white/6
-							hover:text-white
-							transition-all duration-300
-							flex items-center gap-2
-						"
-					>
-						<Github size={18} />
-						GitHub
-					</a>
+					{getSocialLinks(contact.socialLinkIds).map((link) => {
+						const Icon = SOCIAL_ICONS[link.id];
 
-					<a
-						href="https://www.linkedin.com/in/harsh-kushwaha-697ba3289/"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="
+						return (
+							<a
+								key={link.id}
+								href={link.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="
 							px-6 py-3
 							rounded-xl
 							border border-white/10
@@ -76,36 +78,17 @@ function ContactMe() {
 							transition-all duration-300
 							flex items-center gap-2
 						"
-					>
-						<Linkedin size={18} />
-						LinkedIn
-					</a>
-
-					<a
-						href="https://x.com/Akio21305"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="
-							px-6 py-3
-							rounded-xl
-							border border-white/10
-							bg-white/3
-							text-white/70
-							backdrop-blur-md
-							hover:bg-white/6
-							hover:text-white
-							transition-all duration-300
-							flex items-center gap-2
-						"
-					>
-						<Twitter size={18} />
-						Twitter
-					</a>
+							>
+								{Icon && <Icon size={18} />}
+								{link.label}
+							</a>
+						);
+					})}
 				</div>
 
 				{/* CTA Button */}
 				<a
-					href="mailto:hkushwaha21305@gmail.com"
+					href={mailto}
 					className="
 						mt-14
 						px-8 py-4
@@ -121,9 +104,10 @@ function ContactMe() {
 					"
 				>
 					<Mail size={20} />
-					Send me an email
+					{contact.ctaLabel}
 				</a>
 			</div>
+			<ParticleText className="text-2xl" text={personalInfo.handle} />
 		</section>
 	);
 }
