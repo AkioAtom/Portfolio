@@ -2,7 +2,7 @@ import About from "./section/About";
 import Hero from "./section/Hero";
 import Navbar from "./components/Navbar";
 
-import Skill from "./section/Skill";
+// import Skill from "./section/Skill";
 import Project from "./section/Project";
 import ContactMe from "./section/ContactMe";
 import Resume from "./section/Resume";
@@ -31,7 +31,7 @@ function App() {
 				<Navbar />
 				<Hero />
 				<About />
-				<Skill />
+				{/* <Skill /> */}
 				<Project />
 				<Resume />
 				<ContactMe />

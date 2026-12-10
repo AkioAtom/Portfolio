@@ -4,9 +4,9 @@ function ContactMe() {
 	return (
 		<section
 			id="contact"
-			className="relative min-h-full w-full flex items-center justify-center px-6 m-5"
+			className="relative min-h-full w-full flex items-center justify-center px-4 sm:px-6 my-5"
 		>
-			<div className="flex flex-col items-center text-center font-mono">
+			<div className="flex w-full max-w-272 mx-auto flex-col items-center text-center font-mono">
 				{/* Heading */}
 				<h2 className="text-xl md:text-6xl font-bold text-white">
 					Get in Touch

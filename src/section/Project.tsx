@@ -63,7 +63,7 @@ function Project() {
 	return (
 		<section
 			id="projects"
-			className="relative min-h-full my-37.5 z-10 px-4 sm:px-8 md:px-16 lg:px-62.5 py-12 sm:py-16 md:py-20 lg:py-25 flex flex-col gap-12 md:gap-16 lg:gap-24 mx-5 rounded-t-4xl"
+			className="relative min-h-full my-37.5 z-10 w-full max-w-272 mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-20 lg:py-25 flex flex-col gap-12 md:gap-16 lg:gap-24 rounded-t-4xl"
 		>
 			{/* Heading */}
 			<div className="w-3xs relative inline-block px-6 sm:px-8 md:px-10 py-4 sm:py-5 md:py-6">
