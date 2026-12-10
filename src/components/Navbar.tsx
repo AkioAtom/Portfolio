@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import RollingText from "./ui/RollingText";
 
 const SECTION_IDS: Record<string, string> = {
 	Home: "hero",
@@ -18,18 +17,13 @@ const NavButton = ({
 	active?: boolean;
 	onClick: () => void;
 }) => {
-	const [isHovered, setIsHovered] = useState(false);
-
 	return (
 		<button
-			onMouseEnter={() => setIsHovered(true)}
-			onMouseLeave={() => setIsHovered(false)}
 			onClick={onClick}
 			className={`
-				px-4 py-2
+				px-2 py-1
 				rounded-2xl
 				text-sm md:text-base
-				font-medium
 				transition-all duration-300
 				border
 				${
@@ -39,12 +33,7 @@ const NavButton = ({
 				}
 			`}
 		>
-			<RollingText
-				text={name}
-				active={isHovered}
-				inViewMargin="0px"
-				className="h-6 flex items-center justify-center"
-			/>
+			{name}
 		</button>
 	);
 };
@@ -87,35 +76,28 @@ const Navbar = () => {
 	const navItems = Object.keys(SECTION_IDS);
 
 	return (
-		<div className="fixed top-0 left-0 w-full z-50 px-4 py-4 flex justify-center">
+		<div className="fixed top-0 left-0 w-full z-50 px-4 py-2 flex justify-center">
 			<div
 				className="
-					w-full max-w-7xl
+					w-full max-w-5xl
 					rounded-3xl
-					border border-white/10
-					bg-black/40
-					backdrop-blur-xl
-					px-6 py-4
+					px-2
 					flex items-center justify-between
-					shadow-[0_0_40px_rgba(0,0,0,0.4)]
 				"
 			>
 				{/* Left */}
-				<div className="flex items-center gap-4">
-					<div className="w-10 h-10 rounded-full overflow-hidden">
+				<div className="flex items-center">
+					<div className="size-10 rounded-full bg-black-mat p-1 overflow-hidden flex items-center justify-center">
 						<img
 							src="favicon.svg"
-							className="w-full h-full object-cover"
+							alt="Logo"
+							className="w-full h-full object-contain"
 						/>
 					</div>
-
-					<h1 className="text-2xl font-bold text-white">
-						Harsh<span className="text-white/70">.</span>
-					</h1>
 				</div>
 
 				{/* Center */}
-				<div className="hidden lg:flex items-center gap-2">
+				<div className="hidden lg:flex items-center gap-2 bg-black-gradient p-2 rounded-full">
 					{navItems.map((name, idx) => (
 						<NavButton
 							key={idx}
@@ -129,11 +111,12 @@ const Navbar = () => {
 				{/* Right */}
 				<button
 					className="
-						text-red-400
-						font-medium
-						text-base
-						hover:text-red-300
-						transition-colors duration-300
+						px-2.5
+						py-1.5
+						rounded-full
+						bg-white-mat
+						text-black-mat
+						font-semibold
 					"
 					onClick={() =>
 						window.open(
