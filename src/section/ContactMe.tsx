@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "motion/react";
 import { ArrowUpRight, Code2, Mail, FileText, MapPin } from "lucide-react";
 import ParticleText from "@/components/ui/ParticleText";
