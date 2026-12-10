@@ -1,234 +1,287 @@
 import { motion, useReducedMotion } from "motion/react";
-import { Music2, MapPin, Users, Quote, Dumbbell, Heart } from "lucide-react";
+import {
+	Music2,
+	Quote,
+	Heart,
+	Flag,
+	Terminal,
+	ExternalLink,
+	ChevronRight,
+	MonitorPlay,
+} from "lucide-react";
 import { beyondCodeConfig } from "./aboutData";
 
-const cardBase =
-	"rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md transition-all duration-300 hover:bg-white/[0.05] hover:border-white/20";
+// Reusable base class for the glassmorphism effect
+const glassBase =
+	"rounded-3xl bg-black-mat/30 backdrop-blur-xl transition-all duration-500 overflow-hidden relative group";
 
 function BeyondTheCode() {
 	const reduceMotion = useReducedMotion();
+
 	const reveal = (delay = 0) => ({
-		initial: reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
+		initial: reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 },
 		whileInView: { opacity: 1, y: 0 },
 		viewport: { once: true, margin: "-10% 0px" },
-		transition: { duration: 0.55, ease: "easeOut" as const, delay },
+		transition: {
+			duration: 0.7,
+			ease: [0.21, 0.47, 0.32, 0.98] as const,
+			delay,
+		},
 	});
 
-	const { intro, hobbies, sports, music, travel, communities, quote } = beyondCodeConfig;
+	const { intro, hobbies, f1, music, onePiece, linux, philosophy } =
+		beyondCodeConfig;
 
 	return (
-		<div className="flex flex-col gap-8">
-			<div className="flex flex-col gap-3 max-w-3xl">
-				<p className="text-sm font-mono tracking-[0.25em] uppercase text-red-400/90">
-					03 / {intro.eyebrow}
-				</p>
-				<h3 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight">
+		<div className="flex flex-col gap-12 max-w-7xl mx-auto">
+			{/* Section Heading */}
+			<motion.div
+				{...reveal(0)}
+				className="flex flex-col gap-4 max-w-3xl"
+			>
+				<div className="flex items-center gap-3">
+					<span className="h-px w-8 bg-red-500/50" />
+					<p className="text-xs font-mono tracking-[0.2em] uppercase text-red-400">
+						03 / {intro.eyebrow}
+					</p>
+				</div>
+				<h3 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-[1.1]">
 					{intro.title}
 				</h3>
-				<p className="text-white/55 text-base sm:text-lg leading-relaxed max-w-2xl">
-					The interests and experiences that keep me balanced, creative, and curious.
+				<p className="text-white/50 text-lg leading-relaxed max-w-2xl">
+					The interests and experiences that keep me balanced,
+					creative, and curious.
 				</p>
-			</div>
+			</motion.div>
 
-			<div className="grid grid-cols-1 md:grid-cols-6 xl:grid-cols-12 gap-4 md:gap-5 auto-rows-[minmax(120px,auto)]">
-				{/* A. Personal Introduction */}
-				<motion.article
-					{...reveal(0)}
-					className={`${cardBase} md:col-span-6 xl:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-6 overflow-hidden relative`}
-				>
-					<div className="absolute top-0 right-0 w-40 h-40 bg-red-500/10 blur-3xl rounded-full -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-					<div className="inline-flex items-center gap-2 text-red-300/90 text-xs font-mono tracking-wide">
-						<Heart size={14} />
-						<span>Life outside the editor</span>
-					</div>
-					<div className="space-y-4 relative">
-						<p className="text-2xl sm:text-3xl font-semibold text-white leading-snug">
-							A person behind the projects.
-						</p>
-						<p className="text-white/65 leading-relaxed text-base sm:text-lg">
-							{intro.description}
-						</p>
-					</div>
-					<div className="flex items-center gap-3 text-white/35 text-sm font-mono">
-						<span className="h-px flex-1 bg-white/10" />
-						<span>always evolving</span>
-					</div>
-				</motion.article>
-
-				{/* B. Hobbies (visual cards) */}
-				<motion.article
-					{...reveal(0.05)}
-					className={`${cardBase} md:col-span-6 xl:col-span-7 p-6 sm:p-7 flex flex-col gap-5`}
-				>
-					<div className="flex items-end justify-between gap-4 flex-wrap">
-						<div>
-							<p className="text-white font-semibold text-lg">Hobbies</p>
-							<p className="text-white/45 text-sm mt-1">
-								Things I enjoy spending time on beyond tech.
-							</p>
-						</div>
-						<span className="text-xs font-mono text-white/30">editable</span>
-					</div>
-					<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-						{hobbies.map((hobby) => (
-							<div
-								key={hobby.title}
-								className="group relative overflow-hidden rounded-xl border border-white/10 bg-black/20 min-h-[180px] flex flex-col justify-end"
-							>
-								{hobby.image && (
-									<img
-										src={hobby.image}
-										alt={hobby.title}
-										loading="lazy"
-										className="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-500 group-hover:scale-[1.03]"
-									/>
-								)}
-								<div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
-								<div className="relative p-4 sm:p-5">
-									<p className="text-white font-medium text-base">{hobby.title}</p>
-									<p className="text-white/60 text-sm mt-1 leading-relaxed">
-										{hobby.description}
-									</p>
-								</div>
-							</div>
-						))}
-					</div>
-				</motion.article>
-
-				{/* C. Sports & Activities */}
+			{/* Bento Grid Layout */}
+			<div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 auto-rows-[minmax(180px,auto)]">
+				{/* 1. Philosophy (Featured Large Card) */}
 				<motion.article
 					{...reveal(0.1)}
-					className={`${cardBase} md:col-span-3 xl:col-span-4 p-6 sm:p-7 flex flex-col gap-5`}
+					className={`${glassBase} md:col-span-12 lg:col-span-7 p-8 sm:p-10 flex flex-col justify-between  bg-linear-to-br from-white/5 to-transparent`}
 				>
-					<div className="flex items-center gap-3">
-						<div className="h-10 w-10 rounded-xl border border-white/10 bg-white/[0.04] flex items-center justify-center text-red-300">
-							<Dumbbell size={18} />
-						</div>
-						<div>
-							<p className="text-white font-semibold text-lg">{sports.title}</p>
-							<p className="text-white/40 text-xs font-mono">energy & balance</p>
-						</div>
+					<div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity duration-500">
+						<Quote size={80} />
 					</div>
-					<p className="text-white/60 text-sm leading-relaxed">{sports.description}</p>
-					<div className="flex flex-wrap gap-2 mt-auto">
-						{sports.items.map((item) => (
-							<span
-								key={item}
-								className="px-3 py-1.5 rounded-full text-sm text-white/75 border border-white/10 bg-white/[0.03]"
-							>
-								{item}
-							</span>
-						))}
+					<div className="flex items-center gap-2 text-white/40 text-xs font-mono tracking-widest uppercase mb-12">
+						<Heart size={14} />
+						<span>My Philosophy</span>
+					</div>
+					<div className="relative z-10 space-y-6">
+						<p className="text-2xl sm:text-3xl md:text-4xl font-medium text-white/90 leading-snug">
+							“{philosophy.text}”
+						</p>
+						<div className="flex items-center gap-3">
+							<div className="h-8 w-8 rounded-full bg-red-500/20 flex items-center justify-center">
+								<div className="h-2 w-2 rounded-full bg-red-400" />
+							</div>
+							<p className="text-sm text-white/50 font-mono">
+								— {philosophy.author}
+							</p>
+						</div>
 					</div>
 				</motion.article>
 
-				{/* D. Music */}
+				{/* 2. Linux & Ricing (Tall Highlight Card) */}
 				<motion.article
-					{...reveal(0.15)}
-					className={`${cardBase} md:col-span-3 xl:col-span-4 p-6 sm:p-7 flex flex-col gap-5 relative overflow-hidden`}
+					{...reveal(0.2)}
+					className={`${glassBase} md:col-span-12 lg:col-span-5 p-8 flex flex-col justify-between bg-linear-to-b from-[#1793D1]/10 to-transparent`}
 				>
-					<div className="absolute -bottom-6 -right-6 text-white/[0.03] pointer-events-none">
-						<Music2 size={140} />
-					</div>
-					<div className="flex items-center gap-3">
-						<div className="h-10 w-10 rounded-xl border border-white/10 bg-white/[0.04] flex items-center justify-center text-red-300">
-							<Music2 size={18} />
+					<div className="flex items-center gap-3 mb-6">
+						<div className="h-10 w-10 rounded-xl bg-[#1793D1]/20 flex items-center justify-center text-[#1793D1]">
+							<Terminal size={20} />
 						</div>
 						<div>
-							<p className="text-white font-semibold text-lg">{music.title}</p>
-							<p className="text-white/40 text-xs font-mono">on repeat</p>
+							<p className="text-white font-semibold text-lg">
+								{linux.title}
+							</p>
+							<p className="text-[#1793D1]/80 text-xs font-mono">
+								linux • customization
+							</p>
 						</div>
 					</div>
-					<p className="text-white/60 text-sm leading-relaxed">{music.description}</p>
-					<div className="space-y-2 mt-auto">
-						<p className="text-xs uppercase tracking-[0.2em] text-white/35 font-mono">
-							Genres / vibes
+
+					<p className="text-white/60 text-sm leading-relaxed mb-8">
+						{linux.description}
+					</p>
+
+					<div className="mt-auto flex flex-col sm:flex-row items-center justify-between gap-6 pt-6">
+						<div className="flex flex-col items-start gap-2">
+							<span className="text-white/40 text-xs font-mono uppercase tracking-wider">
+								Current setup
+							</span>
+							<p className="text-white font-medium">
+								{linux.tagline}
+							</p>
+						</div>
+						{linux.dotfilesUrl && (
+							<a
+								href={linux.dotfilesUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="group/btn inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1793D1] text-white text-sm font-medium hover:bg-[#1793D1]/80 transition-colors"
+							>
+								Dotfiles
+								<ExternalLink
+									size={14}
+									className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform"
+								/>
+							</a>
+						)}
+					</div>
+				</motion.article>
+
+				{/* 3. Hobbies (Visual Split) */}
+				<motion.article
+					{...reveal(0.15)}
+					className={`${glassBase} md:col-span-12 lg:col-span-8 p-0 flex flex-col md:flex-row`}
+				>
+					<div className="p-8 flex-1 flex flex-col justify-center">
+						<p className="text-white font-semibold text-xl mb-2">
+							Hobbies
 						</p>
-						<div className="flex flex-wrap gap-2">
-							{music.genres.map((genre) => (
-								<span
-									key={genre}
-									className="px-3 py-1.5 rounded-lg text-sm text-white/75 border border-red-500/15 bg-red-500/[0.06]"
+						<p className="text-white/40 text-sm mb-8">
+							Things I enjoy spending time on beyond tech.
+						</p>
+						<div className="flex flex-col gap-4">
+							{hobbies.map((hobby) => (
+								<div
+									key={hobby.title}
+									className="group/item flex items-start gap-3 p-3 rounded-xl hover:bg-white/3 transition-colors"
 								>
-									{genre}
+									<ChevronRight
+										size={16}
+										className="text-red-400/50 mt-1 shrink-0"
+									/>
+									<div>
+										<p className="text-white/90 text-sm font-medium">
+											{hobby.title}
+										</p>
+										<p className="text-white/40 text-xs mt-1 leading-relaxed">
+											{hobby.description}
+										</p>
+									</div>
+								</div>
+							))}
+						</div>
+					</div>
+					{hobbies[0]?.image && (
+						<div className="hidden md:block w-2/5 relative overflow-hidden">
+							<img
+								src={hobbies[0].image}
+								alt={hobbies[0].title}
+								className="absolute inset-0 h-full w-full object-cover opacity-60 mix-blend-luminosity"
+							/>
+							<div className="absolute inset-0 bg-linear-to-r from-[#0a0a0a]/80 to-transparent" />
+						</div>
+					)}
+				</motion.article>
+
+				{/* 4. Music (Compact) */}
+				<motion.article
+					{...reveal(0.25)}
+					className={`${glassBase} md:col-span-12 lg:col-span-4 p-8 flex flex-col justify-between`}
+				>
+					<div className="flex items-center justify-between mb-6">
+						<div className="h-10 w-10 rounded-full bg-white/5 flex items-center justify-center text-white/70">
+							<Music2 size={18} />
+						</div>
+						<div className="flex gap-2">
+							{music.languages.map((lang) => (
+								<span
+									key={lang}
+									className="text-[10px] uppercase tracking-wider font-mono px-2 py-1 rounded-md bg-white/5 text-white/40"
+								>
+									{lang}
 								</span>
 							))}
 						</div>
 					</div>
+					<div>
+						<p className="text-white font-semibold text-lg mb-2">
+							{music.title}
+						</p>
+						<p className="text-white/50 text-sm leading-relaxed mb-6">
+							{music.description}
+						</p>
+						{music.playlistUrl && (
+							<a
+								href={music.playlistUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="inline-flex items-center gap-2 text-sm text-white/80 hover:text-white transition-colors"
+							>
+								<MonitorPlay size={16} />
+								Listen on repeat
+							</a>
+						)}
+					</div>
 				</motion.article>
 
-				{/* E. Travel & Exploration */}
+				{/* 5. Formula 1 (Split with One Piece) */}
 				<motion.article
-					{...reveal(0.2)}
-					className={`${cardBase} md:col-span-6 xl:col-span-4 p-0 overflow-hidden flex flex-col min-h-[260px]`}
+					{...reveal(0.3)}
+					className={`${glassBase} md:col-span-6 lg:col-span-6 p-0 relative min-h-80`}
 				>
-					<div className="relative min-h-[260px] h-full flex flex-col justify-end group">
-						{travel.image && (
-							<img
-								src={travel.image}
-								alt="Travel and exploration"
-								loading="lazy"
-								className="absolute inset-0 h-full w-full object-cover opacity-70 transition-transform duration-500 group-hover:scale-[1.03]"
-							/>
-						)}
-						<div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10" />
-						<div className="relative p-6 sm:p-7 flex flex-col gap-3">
-							<div className="inline-flex items-center gap-2 text-red-300 text-xs font-mono tracking-wide">
-								<MapPin size={14} />
-								<span>explore more</span>
-							</div>
-							<p className="text-white font-semibold text-xl">{travel.title}</p>
-							<p className="text-white/65 text-sm leading-relaxed max-w-sm">
-								{travel.description}
+					{/* Abstract F1 Background linear */}
+					<div className="absolute inset-0 bg-linear-to-br from-red-600/20 via-purple-600/10 to-blue-600/20" />
+					<div className="absolute inset-0 bg-[#0a0a0a]/40" />
+
+					<div className="relative p-8 h-full flex flex-col justify-between z-10">
+						<div className="flex items-center gap-2 text-white/70 text-xs font-mono tracking-widest uppercase">
+							<Flag size={14} />
+							<span>Formula 1</span>
+						</div>
+
+						<div className="mt-8 text-center">
+							{f1.logoImage && (
+								<img
+									src={f1.logoImage}
+									alt="F1"
+									className="h-12 mx-auto mb-4 object-contain drop-shadow-lg"
+								/>
+							)}
+							<p className="text-white font-medium">{f1.title}</p>
+							<p className="text-white/60 text-xs mt-1">
+								{f1.fanLine}
+							</p>
+						</div>
+
+						<div className="mt-8 pt-4 text-center">
+							<p className="text-white/80 text-sm italic font-serif">
+								"{f1.catchphrase}"
 							</p>
 						</div>
 					</div>
 				</motion.article>
 
-				{/* F. Communities & Extracurricular Activities */}
+				{/* 6. One Piece (Now side-by-side with F1) */}
 				<motion.article
-					{...reveal(0.25)}
-					className={`${cardBase} md:col-span-4 xl:col-span-7 p-6 sm:p-7 flex flex-col gap-5`}
+					{...reveal(0.35)}
+					className={`${glassBase} border border-white/10 md:col-span-6 lg:col-span-6 p-0 min-h-80 flex items-end`}
 				>
-					<div className="flex items-center gap-3">
-						<div className="h-10 w-10 rounded-xl border border-white/10 bg-white/[0.04] flex items-center justify-center text-red-300">
-							<Users size={18} />
-						</div>
-						<div>
-							<p className="text-white font-semibold text-lg">{communities.title}</p>
-							<p className="text-white/45 text-sm mt-1">{communities.description}</p>
-						</div>
-					</div>
-					<ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-						{communities.items.map((item) => (
-							<li
-								key={item}
-								className="flex items-start gap-3 p-3 rounded-xl border border-white/5 bg-white/[0.02] text-sm text-white/65 leading-relaxed"
-							>
-								<span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-red-400/80 shrink-0" />
-								<span>{item}</span>
-							</li>
-						))}
-					</ul>
-				</motion.article>
+					{onePiece.image && (
+						<img
+							src={onePiece.image}
+							alt="One Piece"
+							className="absolute inset-0 h-full w-full object-cover object-top opacity-50 group-hover:scale-105 transition-transform duration-1000"
+						/>
+					)}
+					<div className="absolute inset-0 bg-linear-to-t from-[#0a0a0a] via-[#0a0a0a]/60 to-transparent" />
 
-				{/* G. Personal Quote / Philosophy */}
-				<motion.article
-					{...reveal(0.3)}
-					className={`${cardBase} md:col-span-2 xl:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-6 border-red-500/15 bg-gradient-to-br from-red-500/[0.07] to-white/[0.02]`}
-				>
-					<div className="flex items-center justify-between gap-4">
-						<div className="h-10 w-10 rounded-xl border border-red-500/20 bg-red-500/10 flex items-center justify-center text-red-300">
-							<Quote size={18} />
+					<div className="relative p-8 w-full flex flex-col justify-end">
+						<div className="flex items-center gap-2 text-red-400 text-xs font-mono tracking-widest uppercase mb-4">
+							<span>✦</span>
+							<span>Favorite Anime</span>
 						</div>
-						<span className="text-xs font-mono text-white/30">philosophy</span>
+						<h4 className="text-3xl font-bold text-white mb-3">
+							{onePiece.title}
+						</h4>
+						<blockquote className="text-white/70 text-sm leading-relaxed pl-4">
+							“{onePiece.quote}”
+						</blockquote>
 					</div>
-					<blockquote className="space-y-4">
-						<p className="text-xl sm:text-2xl text-white/90 leading-relaxed font-medium">
-							“{quote.text}”
-						</p>
-						<footer className="text-sm text-white/45 font-mono">— {quote.author}</footer>
-					</blockquote>
 				</motion.article>
 			</div>
 		</div>
