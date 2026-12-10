@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { ArrowUpRight, Code2, Mail, FileText, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, FileText, MapPin } from "lucide-react";
 import ParticleText from "@/components/ui/ParticleText";
 import portfolioData from "@/data/portfolio";
 
