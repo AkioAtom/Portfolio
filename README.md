@@ -21,7 +21,7 @@
 
 A dark-themed single-page portfolio showcasing **Harsh Kushwaha** — a full-stack developer. Features include an interactive WebGL particle background, smooth scroll animations, spotlight card effects, and a responsive layout.
 
-**[🌐 Live Demo](https://harshk.online)**
+**[🌐 Live Demo](https://akioatom.vercel.app)**
 
 ---
 

@@ -1,13 +1,8 @@
 import { useState, useEffect } from "react";
 import { motion } from "motion/react";
+import portfolioData from "@/data/portfolio";
 
-const SECTION_IDS: Record<string, string> = {
-	Home: "hero",
-	About: "about",
-	Skills: "skills",
-	Projects: "projects",
-	Contact: "contact",
-};
+const NAV_ITEMS = portfolioData.navigation;
 
 const NavButton = ({
 	name,
@@ -53,21 +48,22 @@ const NavButton = ({
 };
 
 const Navbar = () => {
-	const [activeSection, setActiveSection] = useState("hero");
+	const [activeSection, setActiveSection] = useState(
+		NAV_ITEMS[0]?.sectionId ?? "hero",
+	);
 
 	useEffect(() => {
-		const sectionIds = Object.values(SECTION_IDS);
 		const observers: IntersectionObserver[] = [];
 
-		sectionIds.forEach((id) => {
-			const el = document.getElementById(id);
+		NAV_ITEMS.forEach(({ sectionId }) => {
+			const el = document.getElementById(sectionId);
 			if (!el) return;
 
 			const observer = new IntersectionObserver(
 				(entries) => {
 					entries.forEach((entry) => {
 						if (entry.isIntersecting) {
-							setActiveSection(id);
+							setActiveSection(sectionId);
 						}
 					});
 				},
@@ -89,8 +85,6 @@ const Navbar = () => {
 		}
 	};
 
-	const navItems = Object.keys(SECTION_IDS);
-
 	return (
 		<div className="fixed top-0 left-0 w-full z-50 px-4 py-2 flex justify-center">
 			<div
@@ -105,7 +99,7 @@ const Navbar = () => {
 				<div className="flex items-center">
 					<div className="size-10 rounded-full bg-black-mat p-1 overflow-hidden flex items-center justify-center">
 						<img
-							src="favicon.svg"
+							src={portfolioData.personalInfo.logo}
 							alt="Logo"
 							className="w-full h-full object-contain"
 						/>
@@ -114,12 +108,12 @@ const Navbar = () => {
 
 				{/* Center */}
 				<div className="hidden lg:flex items-center gap-2 bg-black-gradient p-2 rounded-full">
-					{navItems.map((name) => (
+					{NAV_ITEMS.map((item) => (
 						<NavButton
-							key={name}
-							name={name}
-							active={SECTION_IDS[name] === activeSection}
-							onClick={() => handleNavClick(SECTION_IDS[name])}
+							key={item.label}
+							name={item.label}
+							active={item.sectionId === activeSection}
+							onClick={() => handleNavClick(item.sectionId)}
 						/>
 					))}
 				</div>
@@ -135,13 +129,10 @@ const Navbar = () => {
                         font-semibold
                     "
 					onClick={() =>
-						window.open(
-							"https://github.com/HarshK213/Resume/blob/main/Harsh_Kushwaha_Resume.pdf",
-							"_blank",
-						)
+						window.open(portfolioData.resume.navUrl, "_blank")
 					}
 				>
-					Resume
+					{portfolioData.resume.navLabel}
 				</button>
 			</div>
 		</div>
