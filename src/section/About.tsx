@@ -3,7 +3,6 @@ import MyJourney from "./about/MyJourney";
 import BeyondTheCode from "./about/BeyondTheCode";
 
 function About() {
-	const { personalInfo, about, education } = portfolioData;
 
 	return (
 		<section id="about" className="relative w-full py-16 sm:py-20 md:py-28">

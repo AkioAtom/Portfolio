@@ -1,7 +1,7 @@
 import portfolioData, { getSocialLinks } from "@/data/portfolio";
 
 function Footer() {
-	const { personalInfo, footer } = portfolioData;
+	const { footer } = portfolioData;
 
 	return (
 		<div className="border-t border-white/20 p-5 text-white/30 text-sm font-mono mt-10 sm:mt-20 md:mt-50">
