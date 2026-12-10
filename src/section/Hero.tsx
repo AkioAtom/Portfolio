@@ -1,96 +1,84 @@
-import { ArrowRight, Check, Copy } from "lucide-react";
-import { useEffect, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight} from "lucide-react";
+import { SiGithub, SiLeetcode } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa";
 
 function Hero() {
-	const { scrollY } = useScroll();
-	const [viewportHeight, setViewportHeight] = useState(1000);
-
-	useEffect(() => {
-		const handleResize = () => setViewportHeight(window.innerHeight);
-		handleResize();
-		window.addEventListener("resize", handleResize);
-		return () => window.removeEventListener("resize", handleResize);
-	}, []);
-
-	const y = useTransform(
-		scrollY,
-		[0, viewportHeight],
-		[0, viewportHeight * 0.75],
-	);
-
-	const opacity = useTransform(
-		scrollY,
-		[viewportHeight * 0.5, viewportHeight * 0.8],
-		[1, 0],
-	);
-	const scale = useTransform(
-		scrollY,
-		[viewportHeight * 0.5, viewportHeight * 1.5],
-		[1, 0.5],
-	);
-
-	const [copied, setCopied] = useState(false);
-	const handleCopy = async () => {
-		await navigator.clipboard.writeText("hkushwaha21305@gmail.com");
-		setCopied(true);
-
-		setTimeout(() => {
-			setCopied(false);
-		}, 2000);
-	};
-
 	return (
-		<>
-			{/* Main Content Container */}
-			<div id="hero" className="relative h-screen w-screen flex justify-center items-center overflow-hidden">
-				<motion.div
-					className="flex flex-col items-center gap-y-4"
-					style={{ y, opacity, scale }}
-				>
-					<p className="text-white text-xl sm:text-2xl md:text-[30px] leading-tight mb-2 font-mono">
-						Hello, I'm
-					</p>
+		<div
+			id="hero"
+			className="relative min-h-screen w-full flex justify-center items-center"
+		>
+			<div className="flex flex-col items-center">
+				<h1 className="text-white/90 text-[80px] font-bold text-center leading-none m-0">
+					Harsh Kushwaha
+				</h1>
+				<div className="text-white/40 text-[80px] font-bold leading-none -mt-1">
+					Full Stack Developer
+				</div>
+				<p className="text-white/70 mb-4 mt-6 text-center lg:text-2xl px-4 w-162.5">
+					I build intuitive user interfaces and engineer scalable
+					backend systems, turning ideas into reliable, user-focused
+					digital experiences.
+				</p>
+				<div className="flex flex-col sm:flex-row items-center gap-5 font-medium pb-5">
+					<button
+						className="bg-red-500 py-3 px-4 rounded-full flex gap-2 whitespace-nowrap"
+						onClick={() =>
+							document
+								.getElementById("contact")
+								?.scrollIntoView({ behavior: "smooth" })
+						}
+					>
+						Let's Connect <ArrowRight />
+					</button>
 
-					<h1 className="text-white font-[Doto] text-3xl sm:text-4xl md:text-5xl lg:text-[70px] font-extrabold leading-none mb-2 text-center px-4">
-						HARSH KUSHWAHA
-					</h1>
+					<button
+						className="bg-black-gradient px-4 py-3 rounded-full text-white/80"
+						onClick={() =>
+							document
+								.getElementById("projects")
+								?.scrollIntoView({ behavior: "smooth" })
+						}
+					>
+						What I've Crafted
+					</button>
+				</div>
+				<div className="flex items-center gap-4">
+					{/* GitHub */}
+					<a
+						href="https://github.com/AkioAtom"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="GitHub"
+						className="w-11 h-11 flex items-center justify-center rounded-full bg-black-gradient text-white/60 hover:text-white hover:bg-white/10 transition-all duration-300"
+					>
+						<SiGithub size={22} />
+					</a>
 
-					<div className="bg-red-500 font-mono py-1 px-2 rounded-xl">
-						Full Stack Developer
-					</div>
+					{/* LinkedIn */}
+					<a
+						href="https://www.linkedin.com/in/harsh-kushwaha-697ba3289/"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="LinkedIn"
+						className="w-11 h-11 flex items-center justify-center rounded-full bg-black-gradient text-white/60 hover:text-white hover:bg-white/10 transition-all duration-300"
+					>
+						<FaLinkedin size={22} />
+					</a>
 
-					<p className="text-white/70 mb-4 text-center text-sm sm:text-base md:text-lg px-4 font-mono">
-						I craft responsive interfaces and robust <br />
-						backends for{" "}
-						<span className="text-white underline underline-offset-4">
-							real-world products
-						</span>
-						.
-					</p>
-
-					<div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-0">
-						<button
-							className="bg-red-500 py-3 px-4 font-semibold rounded-xl flex gap-2 whitespace-nowrap"
-							onClick={() =>
-								document
-									.getElementById("contact")
-									?.scrollIntoView({ behavior: "smooth" })
-							}
-						>
-							Let's Connect <ArrowRight />
-						</button>
-						<button
-							className="bg-transparent px-3 sm:px-5 py-2 sm:py-0 flex gap-2 items-center text-white/50 hover:text-white/80 font-mono text-xs sm:text-sm md:text-base truncate max-w-[200px] sm:max-w-none"
-							onClick={handleCopy}
-						>
-							<span className="truncate">hkushwaha21305@gmail.com</span>
-							{copied ? <Check size={16} /> : <Copy size={16} />}
-						</button>
-					</div>
-				</motion.div>
+					{/* LeetCode */}
+					<a
+						href="https://leetcode.com/u/HarshK213/"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="LeetCode"
+						className="w-11 h-11 flex items-center justify-center rounded-full bg-black-gradient text-white/60 hover:text-white hover:bg-white/10 transition-all duration-300"
+					>
+						<SiLeetcode size={22} />
+					</a>
+				</div>
 			</div>
-		</>
+		</div>
 	);
 }
 
