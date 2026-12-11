@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Sparkles } from "lucide-react";
-import { aboutConfig } from "./aboutData";
+import portfolioData from "@/data/portfolio";
 
 function CountUp({
 	value,
@@ -179,7 +179,11 @@ function WhoIAm() {
 		transition: { duration: 0.55, ease: "easeOut" as const, delay },
 	});
 
-	const { intro, stats, currentlyLearning, githubUsername } = aboutConfig;
+	const { whoIAm } = portfolioData.about;
+	const { intro, githubUsername } = {
+		intro: whoIAm,
+		githubUsername: whoIAm.githubUsername,
+	};
 	const profileUrl = `https://github.com/${githubUsername}`;
 
 	return (
@@ -192,8 +196,7 @@ function WhoIAm() {
 					{intro.title}
 				</h3>
 				<p className="text-white/55 text-base sm:text-lg leading-relaxed max-w-2xl">
-					A snapshot of how I think, what I build, and what I'm
-					growing into.
+					{intro.description}
 				</p>
 			</div>
 
@@ -206,10 +209,10 @@ function WhoIAm() {
 					<div className="flex items-start justify-between gap-4">
 						<div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-red-500/20 bg-red-500/10 text-red-300 text-xs font-mono tracking-wide">
 							<Sparkles size={14} />
-							<span>Developer mindset</span>
+							<span>{intro.badge}</span>
 						</div>
 						<span className="hidden sm:inline text-white/25 font-mono text-xs">
-							/ about.me
+							{intro.codeLabel}
 						</span>
 					</div>
 
@@ -238,7 +241,7 @@ function WhoIAm() {
 
 				{/* Right column: stats + currently learning */}
 				<div className="md:col-span-6 xl:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5 content-start">
-					{stats.map((stat, index) => (
+					{intro.stats.map((stat, index) => (
 						<motion.article
 							key={stat.label}
 							{...reveal(0.05 + index * 0.05)}
@@ -268,15 +271,14 @@ function WhoIAm() {
 					>
 						<div>
 							<p className="text-white font-semibold text-lg">
-								Currently Learning
+								{intro.currentlyLearning.title}
 							</p>
 							<p className="text-white/45 text-sm mt-1">
-								Technologies and concepts I'm actively
-								exploring.
+								{intro.currentlyLearning.description}
 							</p>
 						</div>
 						<div className="flex flex-wrap gap-2.5">
-							{currentlyLearning.map((item) => (
+							{intro.currentlyLearning.items.map((item) => (
 								<span
 									key={item.name}
 									className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-black/20 text-sm text-white/80"
@@ -302,11 +304,10 @@ function WhoIAm() {
 					<div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
 						<div>
 							<p className="text-white font-semibold text-lg">
-								GitHub Contributions
+								{intro.github.title}
 							</p>
 							<p className="text-white/45 text-sm mt-1">
-								A real snapshot of my coding consistency on
-								GitHub.
+								{intro.github.description}
 							</p>
 						</div>
 						<a
@@ -324,7 +325,7 @@ function WhoIAm() {
 						<GithubContributionGraph username={githubUsername} />
 					</div>
 					<p className="text-xs text-white/30 font-mono">
-						Live data from GitHub contributions.
+						{intro.github.footer}
 					</p>
 				</motion.article>
 			</div>

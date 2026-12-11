@@ -130,7 +130,7 @@
 // 						"
 // 					>
 // 						<ExternalLink size={18} />
-// 						Live Demo
+// 						{liveDemoLabel}
 // 					</a>
 // 				)}
 // 			</div>
@@ -162,9 +162,11 @@ export interface ProjectProps {
 interface ProjectCardProps {
 	project: ProjectProps;
 	index: number;
+	codeLabel: string;
+	liveDemoLabel: string;
 }
 
-function ProjectCard({ project, index }: ProjectCardProps) {
+function ProjectCard({ project, index, codeLabel, liveDemoLabel }: ProjectCardProps) {
 	const reduceMotion = useReducedMotion();
 
 	return (
@@ -237,7 +239,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
 						className="flex items-center gap-2 text-sm font-medium text-white/50 hover:text-white transition-colors"
 					>
 						<Github size={16} />
-						Source Code
+						{codeLabel}
 					</a>
 
 					{project.live_demo && (
@@ -248,7 +250,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
 							className="flex items-center gap-2 text-sm font-medium text-white group/link"
 						>
 							<span className="relative overflow-hidden">
-								Live Demo
+								{liveDemoLabel}
 								<span className="absolute bottom-0 left-0 w-full h-px bg-white/30 group-hover/link:bg-white transition-colors" />
 							</span>
 							<ExternalLink

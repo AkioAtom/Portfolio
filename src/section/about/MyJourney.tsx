@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { journeyMilestones } from "./aboutData";
+import portfolioData from "@/data/portfolio";
 
 function MyJourney() {
 	const reduceMotion = useReducedMotion();
@@ -10,23 +10,25 @@ function MyJourney() {
 		transition: { duration: 0.45, ease: "easeOut" as const, delay },
 	});
 
+	const { journey } = portfolioData.about;
+
 	return (
 		<div className="w-full">
 			<div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
 				{/* Left column */}
 				<motion.div {...reveal(0)} className="lg:col-span-5 lg:pr-6">
 					<h3 className="text-4xl sm:text-5xl font-semibold text-white leading-[1.05] tracking-tight">
-						Journey So Far..
+						{journey.title}
 					</h3>
 					<p className="mt-3 text-white/45 text-sm sm:text-base leading-relaxed max-w-[16rem]">
-						Education, growth, and the road ahead.
+						{journey.description}
 					</p>
 				</motion.div>
 
 				{/* Right column */}
 				<motion.div {...reveal(0.05)} className="lg:col-span-7">
 					<div className="border-t border-white/10">
-						{journeyMilestones.map((milestone) => {
+						{journey.milestones.map((milestone) => {
 							const isCurrent = milestone.status === "current";
 							const isUpcoming = milestone.status === "upcoming";
 
@@ -48,12 +50,12 @@ function MyJourney() {
 										</p>
 										{isCurrent && (
 											<span className="mt-2 inline-block text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-red-300/80">
-												Present
+												{journey.statusLabels.current}
 											</span>
 										)}
 										{isUpcoming && (
 											<span className="mt-2 inline-block text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-white/30">
-												Next
+												{journey.statusLabels.upcoming}
 											</span>
 										)}
 									</div>

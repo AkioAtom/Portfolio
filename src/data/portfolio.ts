@@ -1,7 +1,7 @@
 import portfolioJson from "./portfolio.json";
 import type { PortfolioData, SocialLink } from "@/types/portfolio";
 
-const portfolioData: PortfolioData = portfolioJson;
+export const portfolioData = portfolioJson as unknown as PortfolioData;
 
 export const getSocialLinks = (ids: string[]): SocialLink[] =>
 	ids
