@@ -51,7 +51,7 @@ function CountUp({
 }
 
 const cardBase =
-	"rounded-2xl bg-white/3 backdrop-blur-md p-6 sm:p-7 transition-all duration-300 hover:bg-white/[0.05]";
+	"rounded-2xl bg-white/3 p-6 sm:p-7 transition-colors duration-300 hover:bg-white/[0.05]";
 
 type ContributionDay = {
 	date: string;
@@ -242,7 +242,7 @@ function WhoIAm() {
 						<motion.article
 							key={stat.label}
 							{...reveal(0.05 + index * 0.05)}
-							className="rounded-2xl bg-white/3 backdrop-blur-md p-5 transition-all duration-300 hover:bg-white/5  flex flex-col justify-between min-h-35"
+							className="rounded-2xl bg-white/3 p-5 transition-colors duration-300 hover:bg-white/5  flex flex-col justify-between min-h-35"
 						>
 							<p className="text-white/55 text-sm font-medium tracking-wide">
 								{stat.label}
