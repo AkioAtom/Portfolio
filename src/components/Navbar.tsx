@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { useTheme } from "@/context/ThemeContext";
 import portfolioData from "@/data/portfolio";
 
 const NAV_ITEMS = portfolioData.navigation;
@@ -53,6 +54,7 @@ const Navbar = () => {
 		NAV_ITEMS[0]?.sectionId ?? "hero",
 	);
 
+	const { theme, toggleTheme } = useTheme();
 	const [open, setOpen] = useState(false);
 	const { scrollYProgress } = useScroll();
 	const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
@@ -114,7 +116,7 @@ const Navbar = () => {
 			>
 				{/* Left */}
 				<div className="flex items-center">
-					<div className="size-10 rounded-full bg-black-mat p-1 overflow-hidden flex items-center justify-center">
+					<div className="size-10 rounded-full bg-[#1e2127] p-1 overflow-hidden flex items-center justify-center">
 						<img
 							src={portfolioData.personalInfo.logo}
 							alt="Logo"
@@ -137,6 +139,13 @@ const Navbar = () => {
 
 				{/* Right */}
 				<div className="flex items-center gap-2">
+				<button
+					className="size-10 grid place-items-center rounded-full bg-black-mat text-white transition-transform hover:scale-105 active:scale-95"
+					aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+					onClick={toggleTheme}
+				>
+					{theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+				</button>
 				<button
 					className="
                         transition-transform hover:scale-105 active:scale-95
