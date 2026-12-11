@@ -35,25 +35,17 @@ body {
 	min-width: 320px;
 	min-height: 100vh;
 
-	background-color: white;
-	color: black;
+	background-color: var(--color-black);
+	color: var(--color-white);
 
 	font-family: var(--font-google);
 	scroll-behavior: smooth;
 	-webkit-overflow-scrolling: touch;
 
-	transition:
-		background-color 0.3s ease,
-		color 0.3s ease;
 }
 
 .dark {
 	color-scheme: dark;
-}
-
-.dark body {
-	background-color: #0a0a0a;
-	color: white;
 }
 
 /* =========================
@@ -174,11 +166,11 @@ body {
 @theme {
 	--radius: 0.625rem;
 
-	--color-black: rgb(10, 10, 10);
-	--color-black-mat: rgb(33, 33, 33);
+	--color-black: #111317;
+	--color-black-mat: #1e2127;
 
-	--color-white: rgb(255, 255, 255);
-	--color-white-mat: rgb(253, 251, 249);
+	--color-white: #eceef1;
+	--color-white-mat: #f4f5f7;
 
 	--color-primary: rgb(255, 0, 0);
 	--color-primary-mat: rgb(118, 31, 23);
@@ -188,8 +180,8 @@ body {
 	.bg-black-gradient {
 		background: linear-gradient(
 			180deg,
-			rgb(33, 33, 33) 0%,
-			rgb(20, 20, 20) 100%
+			var(--color-black-mat) 0%,
+			color-mix(in srgb, var(--color-black-mat) 60%, var(--color-black)) 100%
 		);
 	}
 }
@@ -221,4 +213,43 @@ section[id] {
 	html {
 		scroll-behavior: auto;
 	}
+}
+
+/* =========================
+   Light theme
+   "white" means ink and "black" means paper, so existing classes flip
+========================= */
+
+:root.light {
+	color-scheme: light;
+	--color-black: #eef0f2;
+	--color-black-mat: #e0e3e8;
+	--color-white: #1d2026;
+	--color-white-mat: #262a31;
+	--color-red-300: #b91c1c;
+	--color-red-400: #c81e1e;
+	--color-yellow-300: #8a6100;
+	--color-yellow-400: #8a6100;
+	--color-cyan-300: #0e7490;
+	--color-cyan-400: #0e7490;
+}
+
+/* faint text needs more strength on a light surface */
+.light :is(.text-white\/25, .text-white\/30, .text-white\/35, .text-white\/40) {
+	color: color-mix(in srgb, var(--color-white) 64%, transparent);
+}
+
+.particle-field canvas {
+	transition: opacity 0.6s;
+}
+
+.light .particle-field canvas {
+	filter: invert(0.75);
+	opacity: 0.5;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.7s;
+	animation-timing-function: ease-in-out;
 }

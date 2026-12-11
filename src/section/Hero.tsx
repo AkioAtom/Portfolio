@@ -47,7 +47,7 @@ function Hero() {
 				</motion.p>
 				<motion.div variants={rise} className="flex flex-col sm:flex-row items-center gap-5 font-medium pb-5">
 					<button
-						className="bg-red-500 transition-transform hover:scale-105 active:scale-95 py-3 px-4 rounded-full flex gap-2 whitespace-nowrap"
+						className="bg-red-500 text-[#fff] transition-transform hover:scale-105 active:scale-95 py-3 px-4 rounded-full flex gap-2 whitespace-nowrap"
 						onClick={() =>
 							scrollToSection(hero.primaryCta.targetSectionId)
 						}

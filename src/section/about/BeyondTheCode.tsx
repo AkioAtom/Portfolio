@@ -127,7 +127,7 @@ function BeyondTheCode() {
 								href={linux.dotfilesUrl}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="group/btn inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1793D1] text-white text-sm font-medium hover:bg-[#1793D1]/80 transition-colors"
+								className="group/btn inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1793D1] text-[#fff] text-sm font-medium hover:bg-[#1793D1]/80 transition-colors"
 							>
 								{linux.dotfilesLabel}
 								<ExternalLink

@@ -15,7 +15,7 @@ function App() {
 		<div className="relative overflow-x-hidden">
 			<div className="fixed inset-0 h-screen w-screen -z-10">
 				<Particles
-					className="fixed inset-0 -z-10 min-h-screen w-screen pointer-events-none bg-black"
+					className="particle-field fixed inset-0 -z-10 min-h-screen w-screen pointer-events-none bg-black"
 					particleCount={200}
 					particleSpread={10}
 					speed={reduceMotion ? 0 : 0.1}

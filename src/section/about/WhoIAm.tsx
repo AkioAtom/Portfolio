@@ -65,7 +65,7 @@ type ContributionApiResponse = {
 };
 
 const LEVEL_COLORS = [
-	"rgba(255,255,255,0.06)",
+	"color-mix(in srgb, var(--color-white) 8%, transparent)",
 	"rgba(239,68,68,0.28)",
 	"rgba(239,68,68,0.45)",
 	"rgba(239,68,68,0.68)",
@@ -160,7 +160,7 @@ function GithubContributionGraph({ username }: { username: string }) {
 							height={cell}
 							rx={2}
 							ry={2}
-							fill={LEVEL_COLORS[level]}
+							style={{ fill: LEVEL_COLORS[level] }}
 						>
 							<title>{`${day.date}: ${day.count} contribution${day.count === 1 ? "" : "s"}`}</title>
 						</rect>
