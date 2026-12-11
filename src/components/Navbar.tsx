@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
+import { Menu, X } from "lucide-react";
 import portfolioData from "@/data/portfolio";
 
 const NAV_ITEMS = portfolioData.navigation;
@@ -52,6 +53,16 @@ const Navbar = () => {
 		NAV_ITEMS[0]?.sectionId ?? "hero",
 	);
 
+	const [open, setOpen] = useState(false);
+	const { scrollYProgress } = useScroll();
+	const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+
+	useEffect(() => {
+		const close = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+		window.addEventListener("keydown", close);
+		return () => window.removeEventListener("keydown", close);
+	}, []);
+
 	useEffect(() => {
 		const observers: IntersectionObserver[] = [];
 
@@ -81,12 +92,18 @@ const Navbar = () => {
 		const el = document.getElementById(sectionId);
 
 		if (el) {
-			el.scrollIntoView({ behavior: "smooth" });
+			el.scrollIntoView();
 		}
+		setOpen(false);
 	};
 
 	return (
-		<div className="fixed top-0 left-0 w-full z-50 px-4 py-2 flex justify-center">
+		<div className="fixed top-0 left-0 w-full z-50 px-4 py-2 flex justify-center bg-linear-to-b from-black/90 to-transparent">
+			<motion.div
+				aria-hidden
+				style={{ scaleX: progress }}
+				className="absolute inset-x-0 top-0 h-0.5 origin-left bg-red-500"
+			/>
 			<div
 				className="
                     w-full max-w-272
@@ -119,8 +136,10 @@ const Navbar = () => {
 				</div>
 
 				{/* Right */}
+				<div className="flex items-center gap-2">
 				<button
 					className="
+                        transition-transform hover:scale-105 active:scale-95
                         px-2.5
                         py-1.5
                         rounded-full
@@ -134,7 +153,37 @@ const Navbar = () => {
 				>
 					{portfolioData.resume.navLabel}
 				</button>
+				<button
+					className="lg:hidden size-10 grid place-items-center rounded-full bg-black-mat text-white"
+					aria-label={open ? "Close menu" : "Open menu"}
+					aria-expanded={open}
+					onClick={() => setOpen(!open)}
+				>
+					{open ? <X size={20} /> : <Menu size={20} />}
+				</button>
+				</div>
 			</div>
+			<AnimatePresence>
+				{open && (
+					<motion.nav
+						initial={{ opacity: 0, y: -12, scale: 0.97 }}
+						animate={{ opacity: 1, y: 0, scale: 1 }}
+						exit={{ opacity: 0, y: -12, scale: 0.97 }}
+						transition={{ duration: 0.2, ease: "easeOut" }}
+						className="lg:hidden absolute top-full inset-x-4 origin-top flex flex-col gap-1 rounded-3xl border border-white/10 bg-black-mat p-2"
+					>
+						{NAV_ITEMS.map((item) => (
+							<button
+								key={item.label}
+								onClick={() => handleNavClick(item.sectionId)}
+								className={`rounded-2xl px-4 py-3 text-left transition-colors ${item.sectionId === activeSection ? "bg-red-500/10 text-white" : "text-white/60"}`}
+							>
+								{item.label}
+							</button>
+						))}
+					</motion.nav>
+				)}
+			</AnimatePresence>
 		</div>
 	);
 };

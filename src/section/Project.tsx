@@ -86,7 +86,7 @@ function Project() {
 	return (
 		<section
 			id="projects"
-			className="relative min-h-full my-24 z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-16 md:gap-24"
+			className="relative min-h-full my-24 z-10 w-full max-w-272 mx-auto px-4 sm:px-6 flex flex-col gap-16 md:gap-24"
 		>
 			{/* Heading - Editorial Style */}
 			<motion.div

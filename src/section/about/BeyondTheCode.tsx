@@ -13,7 +13,7 @@ import { beyondCodeConfig } from "./aboutData";
 
 // Reusable base class for the glassmorphism effect
 const glassBase =
-	"rounded-3xl bg-black-mat/30 backdrop-blur-xl transition-all duration-500 overflow-hidden relative group";
+	"rounded-3xl bg-black-mat/60 border border-white/5 hover:border-white/20 transition-colors duration-300 overflow-hidden relative group";
 
 function BeyondTheCode() {
 	const reduceMotion = useReducedMotion();

@@ -16,7 +16,7 @@ export default function ContactMe() {
 				{/* Background ambient glow */}
 				<div className="absolute top-0 left-1/2 -translate-x-1/2 w-200 h-100 bg-white/2 blur-[120px] rounded-full pointer-events-none" />
 
-				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col gap-20">
+				<div className="w-full relative z-10 flex flex-col gap-20">
 					{/* Top Section: Contact & Resume */}
 					<div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 items-center">
 						{/* Left: CTA & Email */}
@@ -39,10 +39,10 @@ export default function ContactMe() {
 								</span>
 							</h2>
 
-							<div className="group flex items-center gap-3 text-xl sm:text-2xl text-white/80 hover:text-white transition-colors mt-4 border-b border-white/20 pb-2">
+							<a href={`mailto:${personalInfo.email}`} className="group max-w-full break-all flex items-center gap-3 text-lg sm:text-2xl text-white/80 hover:text-white transition-colors mt-4 border-b border-white/20 pb-2">
 								{personalInfo.email}
 								<ArrowUpRight className="w-5 h-5 text-white/40 group-hover:text-red-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
-							</div>
+							</a>
 
 							<div className="flex flex-wrap items-center gap-4 mt-6">
 								<a
