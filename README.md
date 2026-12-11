@@ -1,130 +1,93 @@
 <div align="center">
-  <img src="public/favicon.svg" alt="Logo" width="80" />
+  <img src="public/favicon.svg" alt="HK logo" width="80" />
 
-# 🚀 Portfolio — Harsh Kushwaha
+# Harsh Kushwaha · Portfolio
 
-**✨ A modern, interactive personal portfolio website**  
- Built with React, TypeScript, Vite & Tailwind CSS
+**The portfolio of a full-stack developer, with a particle-filled backdrop, light and dark themes, and all content in one JSON file.**
 
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev)
+### [View the live site →](https://akioatom.vercel.app)
+
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.1-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-0055FF?logo=framer&logoColor=white)](https://motion.dev)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Motion](https://img.shields.io/badge/Motion-12-0055FF?logo=framer&logoColor=white)](https://motion.dev)
 
 </div>
 
----
+## Highlights
 
-## 🌟 Overview
+- **Light and dark themes** that cross-fade, follow your system setting and remember your choice.
+- **WebGL particle background** built with OGL, plus interactive particle text in the footer.
+- **Purposeful motion:** a staggered hero entrance, scroll reveals and a scroll progress bar.
+- **Works on any screen**, with an animated menu on phones and tablets.
+- **Accessibility in mind:** visible keyboard focus and support for reduced-motion settings.
+- **Live GitHub contribution graph**, with an image fallback if the API is unavailable.
 
-A dark-themed single-page portfolio showcasing **Harsh Kushwaha** — a full-stack developer. Features include an interactive WebGL particle background, smooth scroll animations, spotlight card effects, and a responsive layout.
+## Tech stack
 
-**[🌐 Live Demo](https://akioatom.vercel.app)**
+| Area | Tools |
+|---|---|
+| UI | React 19, TypeScript |
+| Styling | Tailwind CSS 4 |
+| Animation | Motion |
+| Graphics | OGL (WebGL), Canvas |
+| Icons | Lucide, React Icons |
+| Tooling | Vite 7, ESLint 9 |
 
----
+## Quick start
 
-## ✨ Features
-
-| Feature                    | Description                                              |
-| -------------------------- | -------------------------------------------------------- |
-| 🌌 **Particle Background** | Interactive WebGL particles powered by OGL               |
-| 🎬 **Smooth Animations**   | Scroll-triggered parallax & transforms via Framer Motion |
-| 🎯 **Spotlight Effect**    | Mouse-tracking radial gradient on project cards          |
-| 📱 **Fully Responsive**    | Mobile-first design with Tailwind breakpoints            |
-| 🧭 **Smart Navbar**        | Auto-highlights active section via IntersectionObserver  |
-| 🔤 **Rolling Text**        | Animated text flip on navbar buttons                     |
-| 🎨 **Dark Theme**          | Always-on dark mode with custom CSS variables            |
-
----
-
-## 🧰 Tech Stack
-
-| Category      | Technology                         |
-| ------------- | ---------------------------------- |
-| **Framework** | React 19                           |
-| **Language**  | TypeScript 5.9                     |
-| **Bundler**   | Vite 7                             |
-| **Styling**   | Tailwind CSS 4.1, `tw-animate-css` |
-| **Animation** | Framer Motion 12, OGL (WebGL)      |
-| **Icons**     | Lucide React, React Icons          |
-| **Linting**   | ESLint 9                           |
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js >= 18
-- npm / yarn / pnpm / bun
-
-### Installation
+You need [Node.js](https://nodejs.org) 20.19+ or 22.12+.
 
 ```bash
-git clone https://github.com/HarshK213/Portfolio.git
+git clone https://github.com/AkioAtom/Portfolio.git
 cd Portfolio
 npm install
-```
-
-### Development
-
-```bash
 npm run dev
 ```
 
-Opens at `http://localhost:5173` with HMR.
+Then open `http://localhost:5173`.
 
-### Build
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Type-checks and builds for production |
+| `npm run preview` | Serves the production build locally |
+| `npm run lint` | Runs ESLint |
 
-```bash
-npm run build
+## Make it your own
+
+1. Edit [`src/data/portfolio.json`](src/data/portfolio.json) to change your details, skills, projects and other content.
+2. Replace the images and resume in [`public/`](public), then update any file names that changed.
+3. If you add new fields, describe them in [`src/types/portfolio.ts`](src/types/portfolio.ts).
+
+For example, your basic details live under `personalInfo`:
+
+```json
+{
+  "personalInfo": {
+    "name": "Your Name",
+    "title": "Your Title",
+    "email": "you@example.com"
+  }
+}
 ```
 
-Outputs to `dist/`.
+## Project structure
 
-### Preview
-
-```bash
-npm run preview
-```
-
-### Lint
-
-```bash
-npm run lint
-```
-
----
-
-## 📁 Project Structure
-
-```
+```text
 src/
-├── components/       # Reusable UI components
-│   └── ui/           # Particle background, cards, effects
-├── context/          # Theme context provider
-├── lib/              # Utility functions (cn)
-├── section/          # Page sections (Hero, About, Skills, etc.)
-├── App.tsx           # Root component
-├── main.tsx          # Entry point
-└── index.css         # Global styles & Tailwind
+├── components/     # Navbar and reusable UI (particles, project cards)
+├── context/        # Light and dark theme state
+├── data/           # portfolio.json and its typed export
+├── section/        # Page sections: Hero, About, Skills, Projects, Contact
+├── types/          # TypeScript types for the content
+├── App.tsx         # Page layout
+└── index.css       # Global styles and theme colors
 ```
 
----
+## Contact
 
-## 📬 Contact
+Built by **Harsh Kushwaha**.
 
-**Harsh Kushwaha**
-
-- 📧 hkushwaha21305@gmail.com
-- 💻 [GitHub](https://github.com/HarshK213)
-- 🔗 [LinkedIn](https://www.linkedin.com/in/harsh-kushwaha-697ba3289/)
-- 🐦 [X / Twitter](https://x.com/Akio21305)
-
----
-
-<div align="center">
-  Made with 💙 by Harsh Kushwaha
-</div>
+[GitHub](https://github.com/AkioAtom) · [LinkedIn](https://www.linkedin.com/in/harsh-kushwaha-697ba3289/) · [LeetCode](https://leetcode.com/u/AkioAtom/) · [Email](mailto:hkushwaha21305@gmail.com)
