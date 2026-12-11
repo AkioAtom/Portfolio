@@ -1,11 +1,12 @@
 import { motion } from "motion/react";
 import { ArrowUpRight, Mail, FileText, MapPin } from "lucide-react";
 import ParticleText from "@/components/ui/ParticleText";
-import portfolioData from "@/data/portfolio";
+import portfolioData, { getSocialLinks } from "@/data/portfolio";
 
 export default function ContactMe() {
 	const currentYear = new Date().getFullYear();
-	const { personalInfo, resume, navigation, socialLinks } = portfolioData;
+	const { personalInfo, resume, navigation, contact } = portfolioData;
+	const contactSocialLinks = getSocialLinks(contact.socialLinkIds);
 
 	return (
 		<section
@@ -29,13 +30,13 @@ export default function ContactMe() {
 						>
 							<div className="flex items-center gap-2 text-red-400 text-xs font-mono tracking-widest uppercase">
 								<span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
-								<span>Available for opportunities</span>
+								<span>{contact.availability}</span>
 							</div>
 
 							<h2 className="text-4xl sm:text-6xl md:text-7xl font-bold text-white tracking-tight leading-[1.1]">
-								Let's build <br />
+								{contact.headingLine1} <br />
 								<span className="text-white/40">
-									something great.
+									{contact.headingLine2}
 								</span>
 							</h2>
 
@@ -50,15 +51,16 @@ export default function ContactMe() {
 									className="flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black font-medium hover:bg-white/90 transition-colors"
 								>
 									<Mail size={18} />
-									Email me
+									{contact.emailLabel}
 								</a>
 								<a
-									href={resume.url} // Update with your actual resume path
+									href={resume.url}
 									target="_blank"
+									rel="noreferrer"
 									className="flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 text-white font-medium hover:bg-white/10 transition-colors"
 								>
 									<FileText size={18} />
-									Download Resume
+									{contact.resumeLabel}
 								</a>
 							</div>
 						</motion.div>
@@ -78,8 +80,8 @@ export default function ContactMe() {
 									{/* Circular Photo */}
 									<div className="size-60 rounded-full overflow-hidden shadow-lg ring-1 ring-black/5 group">
 										<img
-											src="zoro.jpg" // Replace with your image
-											alt="Harsh Kushwaha"
+											src={contact.profileImage}
+											alt={personalInfo.name}
 											className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
 										/>
 									</div>
@@ -105,18 +107,16 @@ export default function ContactMe() {
 						<div className="md:col-span-5 flex flex-col gap-4">
 							<div className="flex items-center gap-2">
 								<img
-									src="zoro.jpg"
-									alt="zoro"
+									src={personalInfo.brandImage}
+									alt={personalInfo.name}
 									className="h-8 w-8 rounded-full "
 								/>
 								<span className="text-white font-bold text-xl tracking-tight">
-									HK.
+									{contact.brandName}
 								</span>
 							</div>
 							<p className="text-white/40 text-sm max-w-sm leading-relaxed mt-2">
-								Building scalable backend systems and intuitive
-								user interfaces. Always open to discussing new
-								projects and opportunities.
+								{contact.brandDescription}
 							</p>
 							<div className="flex items-center gap-2 text-white/30 text-xs font-mono mt-2">
 								<MapPin size={14} />
@@ -129,7 +129,7 @@ export default function ContactMe() {
 							{/* Sections */}
 							<div className="flex flex-col gap-4 w-full md:w-auto">
 								<h4 className="text-white font-medium text-sm tracking-wide">
-									Sections
+									{contact.sectionsLabel}
 								</h4>
 								<div className="flex flex-col gap-3">
 									{navigation.map((item) => (
@@ -147,10 +147,10 @@ export default function ContactMe() {
 							{/* Socials */}
 							<div className="flex flex-col gap-4 w-full md:w-auto">
 								<h4 className="text-white font-medium text-sm tracking-wide">
-									Elsewhere
+									{contact.socialsLabel}
 								</h4>
 								<div className="flex flex-col gap-3">
-									{socialLinks.map((item) => (
+									{contactSocialLinks.map((item) => (
 										<a
 											key={item.label}
 											href={item.url}
@@ -169,7 +169,7 @@ export default function ContactMe() {
 										href={`mailto:${personalInfo.email}`}
 										className="group flex items-center justify-between text-white/40 text-sm hover:text-white transition-colors"
 									>
-										<span>Email</span>
+										<span>{contact.emailLinkLabel}</span>
 										<ArrowUpRight
 											size={14}
 											className="opacity-0 group-hover:opacity-100 transition-opacity"
@@ -179,26 +179,22 @@ export default function ContactMe() {
 							</div>
 						</div>
 					</div>
-					<ParticleText className="text-2xl" text="AkioAtom" />
+					<ParticleText className="text-2xl" text={contact.particleText} />
 					{/* Copyright Bar */}
 					<div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-white/5 text-xs text-white/30 font-mono">
 						<p>
-							© {currentYear} {personalInfo.name}. All rights
-							reserved.
+							© {currentYear} {personalInfo.name}. {contact.copyrightText}
 						</p>
 						<div className="flex items-center gap-6">
-							<a
-								href="#"
-								className="hover:text-white transition-colors"
-							>
-								Privacy Policy
-							</a>
-							<a
-								href="#"
-								className="hover:text-white transition-colors"
-							>
-								Terms of Service
-							</a>
+							{contact.legalLinks.map((link) => (
+								<a
+									key={link.label}
+									href={link.url}
+									className="hover:text-white transition-colors"
+								>
+									{link.label}
+								</a>
+							))}
 						</div>
 					</div>
 				</div>

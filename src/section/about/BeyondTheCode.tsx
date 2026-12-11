@@ -9,7 +9,7 @@ import {
 	ChevronRight,
 	MonitorPlay,
 } from "lucide-react";
-import { beyondCodeConfig } from "./aboutData";
+import portfolioData from "@/data/portfolio";
 
 // Reusable base class for the glassmorphism effect
 const glassBase =
@@ -29,8 +29,16 @@ function BeyondTheCode() {
 		},
 	});
 
-	const { intro, hobbies, f1, music, onePiece, linux, philosophy } =
-		beyondCodeConfig;
+	const { beyondCode } = portfolioData.about;
+	const { intro, hobbies, f1, music, onePiece, linux, philosophy } = {
+		intro: beyondCode,
+		hobbies: beyondCode.hobbies.items,
+		f1: beyondCode.f1,
+		music: beyondCode.music,
+		onePiece: beyondCode.onePiece,
+		linux: beyondCode.linux,
+		philosophy: beyondCode.philosophy,
+	};
 
 	return (
 		<div className="flex flex-col gap-12 max-w-7xl mx-auto">
@@ -49,8 +57,7 @@ function BeyondTheCode() {
 					{intro.title}
 				</h3>
 				<p className="text-white/50 text-lg leading-relaxed max-w-2xl">
-					The interests and experiences that keep me balanced,
-					creative, and curious.
+					{intro.description}
 				</p>
 			</motion.div>
 
@@ -66,7 +73,7 @@ function BeyondTheCode() {
 					</div>
 					<div className="flex items-center gap-2 text-white/40 text-xs font-mono tracking-widest uppercase mb-12">
 						<Heart size={14} />
-						<span>My Philosophy</span>
+						<span>{philosophy.label}</span>
 					</div>
 					<div className="relative z-10 space-y-6">
 						<p className="text-2xl sm:text-3xl md:text-4xl font-medium text-white/90 leading-snug">
@@ -97,7 +104,7 @@ function BeyondTheCode() {
 								{linux.title}
 							</p>
 							<p className="text-[#1793D1]/80 text-xs font-mono">
-								linux • customization
+								{linux.eyebrow}
 							</p>
 						</div>
 					</div>
@@ -109,7 +116,7 @@ function BeyondTheCode() {
 					<div className="mt-auto flex flex-col sm:flex-row items-center justify-between gap-6 pt-6">
 						<div className="flex flex-col items-start gap-2">
 							<span className="text-white/40 text-xs font-mono uppercase tracking-wider">
-								Current setup
+								{linux.currentSetupLabel}
 							</span>
 							<p className="text-white font-medium">
 								{linux.tagline}
@@ -122,7 +129,7 @@ function BeyondTheCode() {
 								rel="noopener noreferrer"
 								className="group/btn inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1793D1] text-white text-sm font-medium hover:bg-[#1793D1]/80 transition-colors"
 							>
-								Dotfiles
+								{linux.dotfilesLabel}
 								<ExternalLink
 									size={14}
 									className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform"
@@ -139,10 +146,10 @@ function BeyondTheCode() {
 				>
 					<div className="p-8 flex-1 flex flex-col justify-center">
 						<p className="text-white font-semibold text-xl mb-2">
-							Hobbies
+							{beyondCode.hobbies.title}
 						</p>
 						<p className="text-white/40 text-sm mb-8">
-							Things I enjoy spending time on beyond tech.
+							{beyondCode.hobbies.description}
 						</p>
 						<div className="flex flex-col gap-4">
 							{hobbies.map((hobby) => (
@@ -173,7 +180,7 @@ function BeyondTheCode() {
 								alt={hobbies[0].title}
 								className="absolute inset-0 h-full w-full object-cover opacity-60 mix-blend-luminosity"
 							/>
-							<div className="absolute inset-0 bg-linear-to-r from-[#0a0a0a]/80 to-transparent" />
+							<div className="absolute inset-0 bg-linear-to-r from-black/80 to-transparent" />
 						</div>
 					)}
 				</motion.article>
@@ -213,7 +220,7 @@ function BeyondTheCode() {
 								className="inline-flex items-center gap-2 text-sm text-white/80 hover:text-white transition-colors"
 							>
 								<MonitorPlay size={16} />
-								Listen on repeat
+								{music.linkLabel}
 							</a>
 						)}
 					</div>
@@ -226,19 +233,19 @@ function BeyondTheCode() {
 				>
 					{/* Abstract F1 Background linear */}
 					<div className="absolute inset-0 bg-linear-to-br from-red-600/20 via-purple-600/10 to-blue-600/20" />
-					<div className="absolute inset-0 bg-[#0a0a0a]/40" />
+					<div className="absolute inset-0 bg-black/40" />
 
 					<div className="relative p-8 h-full flex flex-col justify-between z-10">
 						<div className="flex items-center gap-2 text-white/70 text-xs font-mono tracking-widest uppercase">
 							<Flag size={14} />
-							<span>Formula 1</span>
+							<span>{f1.label}</span>
 						</div>
 
 						<div className="mt-8 text-center">
 							{f1.logoImage && (
 								<img
 									src={f1.logoImage}
-									alt="F1"
+									alt={f1.title}
 									className="h-12 mx-auto mb-4 object-contain drop-shadow-lg"
 								/>
 							)}
@@ -264,16 +271,16 @@ function BeyondTheCode() {
 					{onePiece.image && (
 						<img
 							src={onePiece.image}
-							alt="One Piece"
+							alt={onePiece.title}
 							className="absolute inset-0 h-full w-full object-cover object-top opacity-50 group-hover:scale-105 transition-transform duration-1000"
 						/>
 					)}
-					<div className="absolute inset-0 bg-linear-to-t from-[#0a0a0a] via-[#0a0a0a]/60 to-transparent" />
+					<div className="absolute inset-0 bg-linear-to-t from-black via-black/60 to-transparent" />
 
 					<div className="relative p-8 w-full flex flex-col justify-end">
 						<div className="flex items-center gap-2 text-red-400 text-xs font-mono tracking-widest uppercase mb-4">
 							<span>✦</span>
-							<span>Favorite Anime</span>
+							<span>{onePiece.label}</span>
 						</div>
 						<h4 className="text-3xl font-bold text-white mb-3">
 							{onePiece.title}

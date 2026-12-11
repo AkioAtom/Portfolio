@@ -9,7 +9,10 @@
 		"email": "hkushwaha21305@gmail.com",
 		"profileImage": "photo.png",
 		"logo": "favicon.svg",
-		"resume": "Harsh_Kushwaha_Resume.pdf"
+		"resume": "Harsh_Kushwaha_Resume.pdf",
+		"shortName": "HK.",
+		"brandImage": "zoro.jpg",
+		"availability": "Available for opportunities"
 	},
 	"socialLinks": [
 		{
@@ -59,29 +62,177 @@
 			"label": "What I've Crafted",
 			"targetSectionId": "projects"
 		},
-		"socialLinkIds": ["github", "linkedin", "leetcode"]
+		"socialLinkIds": [
+			"github",
+			"linkedin",
+			"leetcode"
+		]
 	},
 	"about": {
-		"heading": "About Me",
-		"stats": [
-			{
-				"value": "10+",
-				"label": "Projects Built"
+		"sectionLabel": "About",
+		"heading": "A little about me",
+		"headingAccent": ".",
+		"description": "The developer, the journey, and the person behind the screen.",
+		"subsectionLabels": [
+			"01 Who I Am",
+			"02 My Journey",
+			"03 Beyond the Code"
+		],
+		"whoIAm": {
+			"eyebrow": "Who I Am",
+			"title": "A developer driven by curiosity and craft.",
+			"description": "A snapshot of how I think, what I build, and what I'm growing into.",
+			"badge": "Developer mindset",
+			"codeLabel": "/ about.me",
+			"paragraphs": [
+				"I'm a technology enthusiast who enjoys turning ideas into practical, user-focused software. I like understanding how things work under the hood and using that understanding to build products that feel thoughtful and reliable.",
+				"My interest in software development comes from the mix of creativity and problem-solving it demands. Whether I'm shaping an interface or designing backend logic, I enjoy the process of breaking down complex problems into clean, workable solutions.",
+				"I'm constantly learning, experimenting with new tools, and refining my fundamentals. For me, growth as a developer comes from building consistently, staying curious, and exploring technologies that push me to think better."
+			],
+			"highlights": [
+				"Problem Solver",
+				"Full Stack Developer",
+				"Continuous Learner"
+			],
+			"githubUsername": "AkioAtom",
+			"github": {
+				"title": "GitHub Contributions",
+				"description": "A real snapshot of my coding consistency on GitHub.",
+				"footer": "Live data from GitHub contributions."
 			},
-			{
-				"value": "250+",
-				"label": "DSA Problems"
-			},
-			{
-				"value": "2+",
-				"label": "Years Learning"
-			},
-			{
-				"value": "System Design",
-				"label": "Currently Learning",
-				"isText": true
+			"stats": [
+				{
+					"label": "Projects Built",
+					"value": 10,
+					"suffix": "+",
+					"description": "Personal and academic builds"
+				},
+				{
+					"label": "DSA Problems Solved",
+					"value": 250,
+					"suffix": "+",
+					"description": "Practice across core topics"
+				}
+			],
+			"currentlyLearning": {
+				"title": "Currently Learning",
+				"description": "Technologies and concepts I'm actively exploring.",
+				"items": [
+					{
+						"name": "System Design",
+						"note": "Foundations"
+					},
+					{
+						"name": "Next.js",
+						"note": "Advanced patterns"
+					},
+					{
+						"name": "Docker",
+						"note": "Deployment workflows"
+					},
+					{
+						"name": "TypeScript",
+						"note": "Deeper type safety"
+					}
+				]
 			}
-		]
+		},
+		"journey": {
+			"eyebrow": "02 / My Journey",
+			"title": "Journey So Far..",
+			"description": "Education, growth, and the road ahead.",
+			"statusLabels": {
+				"current": "Present",
+				"upcoming": "Next"
+			},
+			"milestones": [
+				{
+					"id": "class-10",
+					"period": "2021",
+					"title": "Class 10th",
+					"institution": "Kendriya Vidyalaya No.1, Bhopal",
+					"grade": "94.6%",
+					"status": "completed"
+				},
+				{
+					"id": "class-12",
+					"period": "2023",
+					"title": "Class 12th",
+					"institution": "Kendriya Vidyalaya No.1,Bhopal",
+					"grade": "84.6%",
+					"status": "completed"
+				},
+				{
+					"id": "college",
+					"period": "2023 — Present",
+					"title": "B.Tech CSE",
+					"institution": "VIT Bhopal University",
+					"grade": "8.68 GPA",
+					"status": "current"
+				}
+			]
+		},
+		"beyondCode": {
+			"eyebrow": "Beyond the Code",
+			"title": "More than just a developer.",
+			"description": "The interests and experiences that keep me balanced, creative, and curious.",
+			"philosophy": {
+				"label": "My Philosophy",
+				"text": "First make it happen. Then improve it.",
+				"author": "Personal philosophy"
+			},
+			"hobbies": {
+				"title": "Hobbies",
+				"description": "Things I enjoy spending time on beyond tech.",
+				"items": [
+					{
+						"title": "Creative Exploration",
+						"description": "Add a hobby you enjoy and what it means to you.",
+						"image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80"
+					},
+					{
+						"title": "Learning New Things",
+						"description": "Add another hobby or interest outside coding.",
+						"image": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=80"
+					}
+				]
+			},
+			"music": {
+				"title": "Music",
+				"description": "A mix of English and Hindi songs. Different languages, different vibes, but always something worth listening to.",
+				"languages": [
+					"English",
+					"Hindi"
+				],
+				"playlistUrl": "https://music.youtube.com/playlist?list=PLmLrlbBxNxrWf6qUFaTjtnFkfM41Gwyvf&si=7PnX7bulrTC65r_z&drli=1",
+				"linkLabel": "Listen on repeat"
+			},
+			"f1": {
+				"label": "Formula 1",
+				"title": "Formula 1",
+				"description": "The speed, competition, strategy and thrill of racing.",
+				"logoImage": "mv.svg",
+				"fanLine": "Max Verstappen fan.",
+				"catchphrase": "Simply lovely."
+			},
+			"onePiece": {
+				"label": "Favorite Anime",
+				"title": "One Piece",
+				"quote": "If you don't take risks, you can't create a future.",
+				"image": "onePiece.jpg"
+			},
+			"linux": {
+				"title": "Linux & Ricing",
+				"eyebrow": "linux • customization",
+				"description": "I enjoy exploring Linux, customizing my desktop environment, experimenting with window managers, and making my system truly my own. Tweaking configurations and building a setup from scratch is a hobby of its own.",
+				"archLogo": "arch.svg",
+				"tagline": "I use Arch BTW.",
+				"subline": "Built, customized & configured.",
+				"currentSetupLabel": "Current setup",
+				"dotfilesUrl": "https://github.com/AkioAtom/dotfiles",
+				"dotfilesLabel": "Dotfiles"
+			}
+		}
 	},
 	"skills": {
 		"heading": "Skills & Tools",
@@ -221,7 +372,9 @@
 					}
 				]
 			}
-		]
+		],
+		"eyebrow": "Toolkit",
+		"description": "The technologies, languages, and tools I use to build scalable systems and intuitive interfaces."
 	},
 	"projects": {
 		"heading": "Projects",
@@ -241,7 +394,11 @@
 						"icon": "Cloud"
 					}
 				],
-				"tags": ["React", "TypeScript", "Tailwind CSS"],
+				"tags": [
+					"React",
+					"TypeScript",
+					"Tailwind CSS"
+				],
 				"code": "https://github.com/AkioAtom/LinkForge"
 			},
 			{
@@ -259,7 +416,11 @@
 						"icon": "Bot"
 					}
 				],
-				"tags": ["React", "TypeScript", "Tailwind CSS"],
+				"tags": [
+					"React",
+					"TypeScript",
+					"Tailwind CSS"
+				],
 				"code": "https://github.com/AkioAtom/Mystery_Msg"
 			},
 			{
@@ -277,10 +438,46 @@
 						"icon": "Cloud"
 					}
 				],
-				"tags": ["Next.js", "MongoDB", "Tailwind CSS", "Socket.io"],
+				"tags": [
+					"Next.js",
+					"MongoDB",
+					"Tailwind CSS",
+					"Socket.io"
+				],
 				"code": "https://github.com/AkioAtom/CollabSphere"
 			}
-		]
+		],
+		"eyebrow": "Selected Work",
+		"description": "A collection of projects that showcase my focus on scalable architecture, clean interfaces, and solving real-world problems.",
+		"archive": {
+			"label": "Archive",
+			"items": [
+				{
+					"name": "Algorithm Visualizer",
+					"link": "https://github.com/..."
+				},
+				{
+					"name": "Weather CLI",
+					"link": "https://github.com/..."
+				},
+				{
+					"name": "Markdown Editor",
+					"link": "https://github.com/..."
+				},
+				{
+					"name": "URL Shortener",
+					"link": "https://github.com/..."
+				},
+				{
+					"name": "Terminal Portfolio",
+					"link": "https://github.com/..."
+				}
+			]
+		},
+		"actions": {
+			"codeLabel": "Source Code",
+			"liveDemoLabel": "Live Demo"
+		}
 	},
 	"education": [
 		{
@@ -315,15 +512,42 @@
 		"buttonLabel": "View Resume"
 	},
 	"contact": {
-		"heading": "Get in Touch",
-		"headingAccent": ".",
-		"description": "Have a project in mind or just want to say hello?",
-		"socialLinkIds": ["github", "linkedin", "twitter"],
-		"ctaLabel": "Send me an email"
+		"availability": "Available for opportunities",
+		"headingLine1": "Let's build",
+		"headingLine2": "something great.",
+		"emailLabel": "Email me",
+		"resumeLabel": "Download Resume",
+		"profileImage": "zoro.jpg",
+		"brandName": "HK.",
+		"brandDescription": "Building scalable backend systems and intuitive user interfaces. Always open to discussing new projects and opportunities.",
+		"sectionsLabel": "Sections",
+		"socialsLabel": "Elsewhere",
+		"emailLinkLabel": "Email",
+		"particleText": "AkioAtom",
+		"copyrightText": "All rights reserved.",
+		"legalLinks": [
+			{
+				"label": "Privacy Policy",
+				"url": "#"
+			},
+			{
+				"label": "Terms of Service",
+				"url": "#"
+			}
+		],
+		"socialLinkIds": [
+			"github",
+			"linkedin",
+			"leetcode"
+		]
 	},
 	"footer": {
 		"year": 2026,
 		"rightsText": "All right reserved",
-		"socialLinkIds": ["github", "linkedin", "twitter"]
+		"socialLinkIds": [
+			"github",
+			"linkedin",
+			"leetcode"
+		]
 	}
 }
