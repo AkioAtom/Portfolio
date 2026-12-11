@@ -62,11 +62,7 @@
 			"label": "What I've Crafted",
 			"targetSectionId": "projects"
 		},
-		"socialLinkIds": [
-			"github",
-			"linkedin",
-			"leetcode"
-		]
+		"socialLinkIds": ["github", "linkedin", "leetcode"]
 	},
 	"about": {
 		"sectionLabel": "About",
@@ -103,13 +99,13 @@
 			"stats": [
 				{
 					"label": "Projects Built",
-					"value": 10,
+					"value": 20,
 					"suffix": "+",
 					"description": "Personal and academic builds"
 				},
 				{
 					"label": "DSA Problems Solved",
-					"value": 250,
+					"value": 500,
 					"suffix": "+",
 					"description": "Practice across core topics"
 				}
@@ -123,16 +119,12 @@
 						"note": "Foundations"
 					},
 					{
-						"name": "Next.js",
-						"note": "Advanced patterns"
+						"name": "Python",
+						"note": "Data Science"
 					},
 					{
 						"name": "Docker",
 						"note": "Deployment workflows"
-					},
-					{
-						"name": "TypeScript",
-						"note": "Deeper type safety"
 					}
 				]
 			}
@@ -186,13 +178,13 @@
 				"description": "Things I enjoy spending time on beyond tech.",
 				"items": [
 					{
-						"title": "Creative Exploration",
-						"description": "Add a hobby you enjoy and what it means to you.",
+						"title": "Exploring Hidden Places",
+						"description": "I like finding spots that most people walk past. Discovering something unexpected keeps me curious and observant.",
 						"image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80"
 					},
 					{
-						"title": "Learning New Things",
-						"description": "Add another hobby or interest outside coding.",
+						"title": "Curious About DIY Projects",
+						"description": "I enjoy figuring out how things are made and trying to build them myself, learning as I go.",
 						"image": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=80"
 					}
 				]
@@ -200,10 +192,7 @@
 			"music": {
 				"title": "Music",
 				"description": "A mix of English and Hindi songs. Different languages, different vibes, but always something worth listening to.",
-				"languages": [
-					"English",
-					"Hindi"
-				],
+				"languages": ["English", "Hindi"],
 				"playlistUrl": "https://music.youtube.com/playlist?list=PLmLrlbBxNxrWf6qUFaTjtnFkfM41Gwyvf&si=7PnX7bulrTC65r_z&drli=1",
 				"linkLabel": "Listen on repeat"
 			},
@@ -241,16 +230,6 @@
 				"category": "Languages",
 				"skills": [
 					{
-						"name": "C++",
-						"icon": "SiCplusplus",
-						"iconColor": "text-blue-400"
-					},
-					{
-						"name": "Python",
-						"icon": "SiPython",
-						"iconColor": "text-yellow-400"
-					},
-					{
 						"name": "JavaScript",
 						"icon": "SiJavascript",
 						"iconColor": "text-yellow-300"
@@ -259,6 +238,16 @@
 						"name": "TypeScript",
 						"icon": "SiTypescript",
 						"iconColor": "text-blue-500"
+					},
+					{
+						"name": "Python",
+						"icon": "SiPython",
+						"iconColor": "text-yellow-400"
+					},
+					{
+						"name": "C++",
+						"icon": "SiCplusplus",
+						"iconColor": "text-blue-400"
 					}
 				]
 			},
@@ -284,16 +273,6 @@
 						"name": "Tailwind CSS",
 						"icon": "SiTailwindcss",
 						"iconColor": "text-cyan-300"
-					},
-					{
-						"name": "Shadcn UI",
-						"icon": "SiShadcnui",
-						"iconColor": "text-white"
-					},
-					{
-						"name": "Vite",
-						"icon": "SiVite",
-						"iconColor": "text-purple-400"
 					}
 				]
 			},
@@ -334,11 +313,16 @@
 						"name": "MySQL",
 						"icon": "SiMysql",
 						"iconColor": "text-blue-500"
+					},
+					{
+						"name": "Redis",
+						"icon": "SiRedis",
+						"iconColor": "text-red-500"
 					}
 				]
 			},
 			{
-				"category": "Tools",
+				"category": "DevOps & Cloud",
 				"skills": [
 					{
 						"name": "Git",
@@ -346,29 +330,19 @@
 						"iconColor": "text-orange-500"
 					},
 					{
-						"name": "GitHub",
-						"icon": "SiGithub",
-						"iconColor": "text-white"
-					},
-					{
-						"name": "VS Code",
-						"icon": "VscCode",
-						"iconColor": "text-blue-400"
+						"name": "Docker",
+						"icon": "SiDocker",
+						"iconColor": "text-blue-500"
 					},
 					{
 						"name": "Linux",
 						"icon": "SiLinux",
-						"iconColor": "text-yellow-300"
+						"iconColor": "text-yellow-500"
 					},
 					{
-						"name": "Zed",
-						"icon": "SiZedindustries",
-						"iconColor": "text-cyan-400"
-					},
-					{
-						"name": "Docker",
-						"icon": "SiDocker",
-						"iconColor": "text-blue-400"
+						"name": "Vercel",
+						"icon": "SiVercel",
+						"iconColor": "text-foreground"
 					}
 				]
 			}
@@ -394,11 +368,7 @@
 						"icon": "Cloud"
 					}
 				],
-				"tags": [
-					"React",
-					"TypeScript",
-					"Tailwind CSS"
-				],
+				"tags": ["React", "TypeScript", "Tailwind CSS"],
 				"code": "https://github.com/AkioAtom/LinkForge"
 			},
 			{
@@ -416,11 +386,7 @@
 						"icon": "Bot"
 					}
 				],
-				"tags": [
-					"React",
-					"TypeScript",
-					"Tailwind CSS"
-				],
+				"tags": ["React", "TypeScript", "Tailwind CSS"],
 				"code": "https://github.com/AkioAtom/Mystery_Msg"
 			},
 			{
@@ -438,12 +404,7 @@
 						"icon": "Cloud"
 					}
 				],
-				"tags": [
-					"Next.js",
-					"MongoDB",
-					"Tailwind CSS",
-					"Socket.io"
-				],
+				"tags": ["Next.js", "MongoDB", "Tailwind CSS", "Socket.io"],
 				"code": "https://github.com/AkioAtom/CollabSphere"
 			}
 		],
@@ -535,19 +496,11 @@
 				"url": "#"
 			}
 		],
-		"socialLinkIds": [
-			"github",
-			"linkedin",
-			"leetcode"
-		]
+		"socialLinkIds": ["github", "linkedin", "leetcode"]
 	},
 	"footer": {
 		"year": 2026,
 		"rightsText": "All right reserved",
-		"socialLinkIds": [
-			"github",
-			"linkedin",
-			"leetcode"
-		]
+		"socialLinkIds": ["github", "linkedin", "leetcode"]
 	}
 }
