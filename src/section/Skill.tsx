@@ -20,6 +20,8 @@ import {
 	SiShadcnui,
 	SiVite,
 	SiDocker,
+	SiRedis,
+	SiVercel
 } from "react-icons/si";
 import type { IconType } from "react-icons";
 import { VscCode } from "react-icons/vsc";
@@ -48,7 +50,9 @@ const SKILL_ICONS: Record<string, IconType> = {
 	SiShadcnui,
 	SiVite,
 	SiDocker,
+	SiRedis,
 	VscCode,
+	SiVercel
 };
 
 function Skill() {
